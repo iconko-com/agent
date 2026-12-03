@@ -57,8 +57,8 @@ allowed to use, so the result looks designed and is safe to ship.
 ### Claude (web, desktop, mobile)
 
 Add Iconko from Claude's directory and click **Connect**. Searching works
-straight away; when you want full-quality icons, sign in to Iconko and
-click **Allow**.
+straight away; when you want full-quality icons, sign in to Iconko,
+choose a plan and click **Allow**.
 
 ### Claude Code
 
@@ -76,13 +76,14 @@ claude mcp add --scope user --transport http iconko https://iconko.com/mcp
 ```
 
 To get full-quality icons, type `/mcp`, pick `iconko` and choose
-**Authenticate**: an Iconko page opens where you sign in and click
-**Allow**.
+**Authenticate**: an Iconko page opens where you sign in, choose a plan
+(if you don't have one yet) and click **Allow**.
 
 ### Other apps
 
 The server is hosted at `https://iconko.com/mcp` (Streamable HTTP). Apps
 sign in with your Iconko account when needed: no token to copy.
+Connecting your account needs an Iconko plan; searching doesn't.
 
 | App | How |
 |-----|-----|
