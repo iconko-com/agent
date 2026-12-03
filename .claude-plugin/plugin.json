@@ -9,7 +9,7 @@
     "url": "https://iconko.com"
   },
   "homepage": "https://iconko.com",
-  "repository": "https://github.com/iconko/agent",
+  "repository": "https://github.com/iconko-com/agent",
   "license": "MIT",
   "keywords": [
     "icons",
@@ -21,6 +21,6 @@
   ],
   "privacyPolicyUrl": "https://iconko.com/privacy",
   "termsOfServiceUrl": "https://iconko.com/license",
-  "supportUrl": "https://github.com/iconko/agent/issues",
+  "supportUrl": "https://github.com/iconko-com/agent/issues",
   "documentationUrl": "https://iconko.com/claude"
 }

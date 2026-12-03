@@ -4,7 +4,7 @@
 # by hand (Actions → Publish to MCP Registry → Run workflow).
 #
 # No secrets: GitHub's own sign-in (OIDC) proves this workflow runs in
-# the iconko organization, which owns the io.github.iconko/* names.
+# the iconko-com organization, which owns the io.github.iconko-com/* names.
 name: Publish to MCP Registry
 
 on:
@@ -35,4 +35,4 @@ jobs:
 
       - name: Show the listing
         run: |
-          curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.iconko/iconko" | head -c 2000
+          curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.iconko-com/iconko" | head -c 2000

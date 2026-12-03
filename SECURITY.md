@@ -13,7 +13,7 @@ Please include:
 - what someone could do with it.
 
 **Don't open a public GitHub issue for it.** You can also use GitHub's
-private [Report a vulnerability](https://github.com/iconko/agent/security/advisories/new)
+private [Report a vulnerability](https://github.com/iconko-com/agent/security/advisories/new)
 form on this repository.
 
 Test only with your own account, don't access other people's accounts or

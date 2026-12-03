@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/iconko/agent/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/iconko/agent/actions/workflows/checks.yml/badge.svg"></a>
+  <a href="https://github.com/iconko-com/agent/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/iconko-com/agent/actions/workflows/checks.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2370cd"></a>
 </p>
 
@@ -65,7 +65,7 @@ click **Allow**.
 Install the plugin (skills and server together):
 
 ```bash
-claude plugin marketplace add iconko/agent
+claude plugin marketplace add iconko-com/agent
 claude plugin install iconko@iconko
 ```
 
@@ -86,11 +86,11 @@ sign in with your Iconko account when needed: no token to copy.
 
 | App | How |
 |-----|-----|
-| **Codex** | `codex plugin marketplace add iconko/agent`, or `codex mcp add iconko --url https://iconko.com/mcp` then `codex mcp login iconko` |
+| **Codex** | `codex plugin marketplace add iconko-com/agent`, or `codex mcp add iconko --url https://iconko.com/mcp` then `codex mcp login iconko` |
 | **Cursor** | Settings → MCP → Add server → `https://iconko.com/mcp`, or install the plugin from this repository |
 | **GitHub Copilot** (VS Code) | Command Palette → **MCP: Add Server** → HTTP → `https://iconko.com/mcp` |
-| **GitHub Copilot CLI** | `copilot plugin install iconko/agent` |
-| **Gemini CLI** | `gemini extensions install https://github.com/iconko/agent`, then `/mcp auth iconko` for full-quality icons |
+| **GitHub Copilot CLI** | `copilot plugin install iconko-com/agent` |
+| **Gemini CLI** | `gemini extensions install https://github.com/iconko-com/agent`, then `/mcp auth iconko` for full-quality icons |
 | **Any other MCP client** | Add `https://iconko.com/mcp` and sign in when asked |
 
 ### Only the skills

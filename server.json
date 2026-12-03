@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.iconko/iconko",
+  "name": "io.github.iconko-com/iconko",
   "title": "Iconko",
   "description": "13,000+ 3D icons for AI agents: search and get full-quality licensed files.",
   "version": "1.0.0",
   "websiteUrl": "https://iconko.com/claude",
   "repository": {
-    "url": "https://github.com/iconko/agent",
+    "url": "https://github.com/iconko-com/agent",
     "source": "github"
   },
   "icons": [

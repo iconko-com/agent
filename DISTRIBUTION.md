@@ -27,7 +27,7 @@ up from another listing, nothing to submit, just confirm it appeared.
 |-------|------|--------|
 | [iconko.com/claude](https://iconko.com/claude) | Setup steps for Claude and the connector address | Live |
 | [iconko.com/.well-known/agent-skills](https://iconko.com/.well-known/agent-skills/index.json) | The two skills, for agents that discover skills by domain | Live once the site deploy with them is out |
-| GitHub: iconko/agent | Skills, plugins, `server.json` | To do: create the repository and push |
+| [GitHub: iconko-com/agent](https://github.com/iconko-com/agent) | Skills, plugins, `server.json` | To do: push (organization created Dec 3) |
 
 ### AI apps
 
@@ -35,17 +35,17 @@ up from another listing, nothing to submit, just confirm it appeared.
 |-------|------|--------|
 | Claude (connector directory) | The Iconko connector: Claude app, Claude Code, Claude Desktop | To do |
 | Claude (plugin directory) | The Iconko plugin (both skills plus the connector), submitted at claude.ai/directory/manage. `claude plugin validate .` passes | To do |
-| Claude Code plugin marketplace | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json): `claude plugin marketplace add iconko/agent` | Live once the repository is public |
-| Codex | `codex plugin marketplace add iconko/agent` | Live once the repository is public; OpenAI directory: to do |
+| Claude Code plugin marketplace | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json): `claude plugin marketplace add iconko-com/agent` | Live once the repository is public |
+| Codex | `codex plugin marketplace add iconko-com/agent` | Live once the repository is public; OpenAI directory: to do |
 | Cursor | [`.cursor-plugin`](.cursor-plugin); cursor.directory submission | To do |
-| GitHub Copilot CLI | [`.github/plugin`](.github/plugin): `copilot plugin install iconko/agent` | Live once the repository is public |
-| Gemini CLI | `gemini extensions install https://github.com/iconko/agent` | Live once the repository is public |
+| GitHub Copilot CLI | [`.github/plugin`](.github/plugin): `copilot plugin install iconko-com/agent` | Live once the repository is public |
+| Gemini CLI | `gemini extensions install https://github.com/iconko-com/agent` | Live once the repository is public |
 
 ### MCP registries
 
 | Where | How it gets there | Status |
 |-------|-------------------|--------|
-| Official MCP Registry | `server.json`, published by the *Publish to MCP Registry* workflow as `io.github.iconko/iconko` (needs the repository in a GitHub organization named `iconko`) | To do |
+| Official MCP Registry | `server.json`, published by the *Publish to MCP Registry* workflow as `io.github.iconko-com/iconko` (needs the repository in a GitHub organization named `iconko-com`) | To do |
 | GitHub MCP Registry | Curated by GitHub from the official registry | Automatic after the official registry; request if not picked up |
 | Glama, PulseMCP, mcpserver.dev | Read the official registry | Automatic: check a week after publishing |
 | Smithery | Publish by URL | To do |
