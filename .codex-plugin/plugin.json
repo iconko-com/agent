@@ -1,6 +1,6 @@
 {
   "name": "iconko",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "3D icons for what Codex builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the ICONKO MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
   "author": {
     "name": "ICONKO",
@@ -31,7 +31,7 @@
     ],
     "websiteURL": "https://iconko.com",
     "privacyPolicyURL": "https://iconko.com/privacy",
-    "termsOfServiceURL": "https://iconko.com/license",
+    "termsOfServiceURL": "https://iconko.com/terms",
     "logo": "./.claude-plugin/icon.png",
     "composerIcon": "./.claude-plugin/icon.png"
   }
