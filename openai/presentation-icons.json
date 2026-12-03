@@ -31,7 +31,7 @@
     "deck design"
   ],
   "release_notes": "First release: the presentation-icons skill for icons in slide decks, with ICONKO's 3D icon tools.",
-  "mcpUrl": "https://mcp-slides.iconko.com/mcp",
+  "mcpUrl": "https://iconko.com/mcp/slides",
   "review": {
     "test_cases": {
       "positive": [

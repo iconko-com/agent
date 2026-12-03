@@ -8,9 +8,9 @@
  * for the plugin with the ICONKO server, mcp.json. The skills are the same files
  * as in the Claude plugins; the listing settings come from openai/<name>.json.
  *
- * Each plugin connects to the ICONKO MCP server at its own address (mcpUrl in
- * openai/<name>.json): OpenAI needs each plugin to verify its own server address.
- * They're the same server; see extraMcpHosts in the site's src/config/site.ts.
+ * Each plugin connects to the ICONKO MCP server at its own path (mcpUrl in
+ * openai/<name>.json): /mcp, /mcp/slides, /mcp/web. They're the same server;
+ * see extraMcpPaths in the site's src/config/site.ts.
  */
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";

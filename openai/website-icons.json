@@ -32,7 +32,7 @@
     "3d icons"
   ],
   "release_notes": "First release: the website-icons skill for icons on websites and app screens, with ICONKO's 3D icon tools.",
-  "mcpUrl": "https://mcp-web.iconko.com/mcp",
+  "mcpUrl": "https://iconko.com/mcp/web",
   "review": {
     "test_cases": {
       "positive": [

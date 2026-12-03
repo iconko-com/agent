@@ -110,7 +110,7 @@ check("OpenAI listing settings fit OpenAI's rules", () => {
     for (const text of [i.displayName, i.shortDescription, i.longDescription, cfg.release_notes])
       assert.doesNotMatch(text, PROMO, `${file}: listing text mentions prices, plans or upgrades`);
     if (cfg.mcp) {
-      assert.match(cfg.mcpUrl ?? "", /^https:\/\/([a-z0-9-]+\.)?iconko\.com\/mcp$/, `${file}: mcpUrl must be an ICONKO MCP address`);
+      assert.match(cfg.mcpUrl ?? "", /^https:\/\/iconko\.com\/mcp(\/[a-z-]+)?$/, `${file}: mcpUrl must be an ICONKO MCP address`);
       assert.ok(!mcpUrls.has(cfg.mcpUrl), `${file}: ${cfg.mcpUrl} is already used by another plugin (OpenAI needs one address per plugin)`);
       mcpUrls.add(cfg.mcpUrl);
       const cases = cfg.review?.test_cases ?? {};
