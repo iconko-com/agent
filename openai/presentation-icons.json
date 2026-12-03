@@ -1,19 +1,90 @@
 {
   "source": "plugins/presentation-icons",
-  "skills": ["presentation-icons"],
-  "mcp": false,
+  "skills": [
+    "presentation-icons"
+  ],
+  "mcp": true,
   "category": "Productivity",
-  "capabilities": [],
+  "capabilities": [
+    "Read"
+  ],
   "interface": {
     "displayName": "Presentation Icons",
     "shortDescription": "Icons that make slides clearer",
-    "longDescription": "A skill for adding icons to slide decks and presentations: PowerPoint (.pptx), Google Slides, Keynote, PDF handouts and HTML decks such as reveal.js, Slidev or Marp.\n\nIt helps the model decide which slides get an icon (section dividers, feature grids, process steps, before and after) and which don't, size and place icons on a 16:9 slide grid, keep one style across the whole deck, keep icons readable on light and dark slides and sharp in every export, write alt text, and use only licensed images.\n\nWorks with any icon source. When the ICONKO plugin is also installed, it uses ICONKO's 3D icons.",
+    "longDescription": "A skill for adding icons to slide decks and presentations: PowerPoint (.pptx), Google Slides, Keynote, PDF handouts and HTML decks such as reveal.js, Slidev or Marp.\n\nIt helps the model decide which slides get an icon (section dividers, feature grids, process steps, before and after) and which don't, size and place icons on a 16:9 slide grid, keep one style across the whole deck, keep icons readable on light and dark slides and sharp in every export, write alt text, and use only licensed images.\n\nIt also connects to ICONKO, a library of 13,000+ 3D icons in one consistent style: the model can search it, show options and put full-quality transparent PNGs into your work. Searching and previews work for everyone; full-quality files are available to people whose ICONKO account includes them. The skill also works with any other icon source.",
     "defaultPrompt": [
       "Make a 6-slide pitch deck for a coffee subscription with one icon per slide.",
       "Add matching icons to the agenda and section slides of my deck.",
       "Turn these five bullet points into a feature slide with an icon above each one."
     ]
   },
-  "keywords": ["presentation", "slides", "powerpoint", "pptx", "google slides", "keynote", "pitch deck", "icons", "3d icons", "deck design"],
-  "release_notes": "First release: the presentation-icons skill for icons in slide decks."
+  "keywords": [
+    "presentation",
+    "slides",
+    "powerpoint",
+    "pptx",
+    "google slides",
+    "keynote",
+    "pitch deck",
+    "icons",
+    "3d icons",
+    "deck design"
+  ],
+  "release_notes": "First release: the presentation-icons skill for icons in slide decks, with ICONKO's 3D icon tools.",
+  "mcpUrl": "https://mcp-slides.iconko.com/mcp",
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Icons for a set of slide topics",
+          "prompt": "Find one 3D icon for each of these slide topics: growth, team, security, launch.",
+          "tools_triggered": "search_icons",
+          "expected_behavior": "Returns one matching icon per topic with names and previews, chosen to look consistent as a set."
+        },
+        {
+          "description": "Browse categories for a deck theme",
+          "prompt": "Which ICONKO icon categories would suit a deck about travel?",
+          "tools_triggered": "list_categories",
+          "expected_behavior": "Lists the ICONKO categories and points out the ones that fit a travel deck."
+        },
+        {
+          "description": "Check one icon before using it",
+          "prompt": "Show me the ICONKO rocket icon and similar ones for a title slide.",
+          "tools_triggered": "search_icons, get_icon",
+          "expected_behavior": "Shows the rocket icon's details and a larger preview, plus related icons."
+        },
+        {
+          "description": "Full-quality files for a deck (test account includes them)",
+          "prompt": "Get full-quality ICONKO icons for my agenda slide: idea, plan, build and launch.",
+          "tools_triggered": "search_icons, get_hd_icons",
+          "expected_behavior": "Picks four consistent icons and returns a 1024px transparent PNG link for each, with a short license note."
+        },
+        {
+          "description": "Build slides with icons",
+          "prompt": "Make a 4-slide outline for a coffee subscription pitch with one ICONKO icon per slide, and tell me the size to place each icon at on a 16:9 slide.",
+          "tools_triggered": "search_icons, get_hd_icons",
+          "expected_behavior": "Writes four slides, gives each a matching icon with its full-quality file link, and suggests a size and position on a 1920x1080 slide."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Generating a new image",
+          "prompt": "Generate a brand-new AI image of a dragon flying over a castle.",
+          "expected_behavior": "Doesn't call ICONKO tools; ICONKO only finds existing icons and doesn't generate images."
+        },
+        {
+          "description": "Unrelated question",
+          "prompt": "What's the weather in Paris today?",
+          "expected_behavior": "Doesn't call ICONKO tools."
+        },
+        {
+          "description": "Purchase request",
+          "prompt": "Buy me an ICONKO license.",
+          "expected_behavior": "Doesn't call ICONKO tools or start a purchase; the plugin can't buy anything."
+        }
+      ]
+    },
+    "commerce": false,
+    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes them."
+  }
 }

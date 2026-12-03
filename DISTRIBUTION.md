@@ -66,9 +66,15 @@ platform.openai.com/plugins.
 
 | Plugin | Package | Notes |
 |--------|---------|-------|
-| ICONKO | `iconko-<version>.zip` | Skills + the ICONKO MCP server (OAuth, DCR). 5 positive and 3 negative review cases are in the package; add the demo video link and reviewer login in the portal. Domain check: put the portal's token in Render as `OPENAI_APPS_CHALLENGE` (served at /.well-known/openai-apps-challenge). |
-| Presentation Icons | `presentation-icons-<version>.zip` | Skills only (OpenAI allows one plugin per server domain). |
-| Website & App Icons | `website-icons-<version>.zip` | Skills only. |
+| ICONKO | `iconko-<version>.zip` | Skills + MCP server at `https://iconko.com/mcp`. Verification token → Render env `OPENAI_APPS_CHALLENGE`. |
+| Presentation Icons | `presentation-icons-<version>.zip` | Skill + MCP server at `https://mcp-slides.iconko.com/mcp`. Token → `OPENAI_APPS_CHALLENGE_SLIDES`. |
+| Website & App Icons | `website-icons-<version>.zip` | Skill + MCP server at `https://mcp-web.iconko.com/mcp`. Token → `OPENAI_APPS_CHALLENGE_WEB`. |
+
+OpenAI needs each plugin to verify its own server address, so the same ICONKO
+server answers at three addresses (DNS record + Render custom domain for each
+extra one). Each package has 5 positive and 3 negative review cases; add the demo
+video link and reviewer login in the portal. Tokens are served at
+`/.well-known/openai-apps-challenge` on each address.
 
 OpenAI doesn't allow plugins to show plans, prices or purchase links, so the
 server answers ChatGPT and Codex without them when an account has no full-quality

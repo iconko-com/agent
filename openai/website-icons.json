@@ -1,19 +1,91 @@
 {
   "source": "plugins/website-icons",
-  "skills": ["website-icons"],
-  "mcp": false,
+  "skills": [
+    "website-icons"
+  ],
+  "mcp": true,
   "category": "Developer Tools",
-  "capabilities": [],
+  "capabilities": [
+    "Read"
+  ],
   "interface": {
     "displayName": "Website & App Icons",
     "shortDescription": "Icons for websites and apps",
-    "longDescription": "A skill for adding icons to websites, landing pages and app screens: hero sections, feature grids, how-it-works steps, pricing sections, onboarding, empty states, error pages and emails, in HTML, React, Next.js, Vue, Svelte, Tailwind or mobile apps.\n\nIt helps the model put icons where they help, size them for phone and desktop, add the files to the project as local assets, write markup with width, height, alt text and lazy loading, check dark mode, keep pages fast, and use only licensed images.\n\nWorks with any icon source. When the ICONKO plugin is also installed, it uses ICONKO's 3D icons.",
+    "longDescription": "A skill for adding icons to websites, landing pages and app screens: hero sections, feature grids, how-it-works steps, pricing sections, onboarding, empty states, error pages and emails, in HTML, React, Next.js, Vue, Svelte, Tailwind or mobile apps.\n\nIt helps the model put icons where they help, size them for phone and desktop, add the files to the project as local assets, write markup with width, height, alt text and lazy loading, check dark mode, keep pages fast, and use only licensed images.\n\nIt also connects to ICONKO, a library of 13,000+ 3D icons in one consistent style: the model can search it, show options and put full-quality transparent PNGs into your work. Searching and previews work for everyone; full-quality files are available to people whose ICONKO account includes them. The skill also works with any other icon source.",
     "defaultPrompt": [
       "Build a landing page for my pet-sitting business with an icon for each service.",
       "Add icons to the feature grid and the how-it-works steps on this page.",
       "Give each empty state in this app a friendly icon."
     ]
   },
-  "keywords": ["website", "landing page", "web design", "app design", "ui", "frontend", "react", "nextjs", "tailwind", "icons", "3d icons"],
-  "release_notes": "First release: the website-icons skill for icons on websites and app screens."
+  "keywords": [
+    "website",
+    "landing page",
+    "web design",
+    "app design",
+    "ui",
+    "frontend",
+    "react",
+    "nextjs",
+    "tailwind",
+    "icons",
+    "3d icons"
+  ],
+  "release_notes": "First release: the website-icons skill for icons on websites and app screens, with ICONKO's 3D icon tools.",
+  "mcpUrl": "https://mcp-web.iconko.com/mcp",
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Icons for a feature grid",
+          "prompt": "Find 3D icons for a feature grid: fast setup, secure payments, 24/7 support.",
+          "tools_triggered": "search_icons",
+          "expected_behavior": "Returns one matching icon per feature with names and previews, chosen to look consistent as a set."
+        },
+        {
+          "description": "Browse categories for a site",
+          "prompt": "Which ICONKO icon categories would fit a website for a restaurant?",
+          "tools_triggered": "list_categories",
+          "expected_behavior": "Lists the ICONKO categories and points out the ones that fit a restaurant website."
+        },
+        {
+          "description": "Check one icon for an empty state",
+          "prompt": "Show me the ICONKO heart icon and similar ones for an empty 'saved items' screen.",
+          "tools_triggered": "search_icons, get_icon",
+          "expected_behavior": "Shows the heart icon's details and a larger preview, plus related icons."
+        },
+        {
+          "description": "Full-quality files for a page (test account includes them)",
+          "prompt": "Get full-quality ICONKO icons for three how-it-works steps: sign up, choose, enjoy.",
+          "tools_triggered": "search_icons, get_hd_icons",
+          "expected_behavior": "Picks three consistent icons and returns a 1024px transparent PNG link for each, with a short license note."
+        },
+        {
+          "description": "Build a page section with icons",
+          "prompt": "Write an HTML section for a pet-sitting business with three services, each with an ICONKO 3D icon.",
+          "tools_triggered": "search_icons, get_hd_icons",
+          "expected_behavior": "Chooses one icon per service, gets the full-quality files and returns HTML with width, height and alt text on each icon."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Generating a new image",
+          "prompt": "Generate a brand-new AI image of a dragon flying over a castle.",
+          "expected_behavior": "Doesn't call ICONKO tools; ICONKO only finds existing icons and doesn't generate images."
+        },
+        {
+          "description": "Unrelated question",
+          "prompt": "What's the weather in Paris today?",
+          "expected_behavior": "Doesn't call ICONKO tools."
+        },
+        {
+          "description": "Purchase request",
+          "prompt": "Buy me an ICONKO license.",
+          "expected_behavior": "Doesn't call ICONKO tools or start a purchase; the plugin can't buy anything."
+        }
+      ]
+    },
+    "commerce": false,
+    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes them."
+  }
 }

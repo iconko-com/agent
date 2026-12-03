@@ -8,8 +8,9 @@
  * for the plugin with the ICONKO server, mcp.json. The skills are the same files
  * as in the Claude plugins; the listing settings come from openai/<name>.json.
  *
- * Only the main ICONKO plugin carries the MCP server: OpenAI allows one plugin
- * per server domain, so the other two are skills-only.
+ * Each plugin connects to the ICONKO MCP server at its own address (mcpUrl in
+ * openai/<name>.json): OpenAI needs each plugin to verify its own server address.
+ * They're the same server; see extraMcpHosts in the site's src/config/site.ts.
  */
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -17,7 +18,6 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const out = join(root, "dist", "openai");
-const MCP_URL = "https://iconko.com/mcp";
 const SCOPES = ["openid", "profile", "email", "offline_access", "icons"];
 const read = p => JSON.parse(readFileSync(join(root, p), "utf8"));
 
@@ -48,7 +48,7 @@ for (const file of readdirSync(join(root, "openai")).filter(f => f.endsWith(".js
     "## Privacy",
     "",
     cfg.mcp
-      ? `The plugin connects to the ICONKO server at ${MCP_URL}. Searching sends your search words to ICONKO. Signing in shares your name and email with ICONKO so it can check what your account includes, and the full-quality icons you download are recorded to deliver them and prevent abuse. Its tools only read data. See https://iconko.com/privacy.`
+      ? `The plugin connects to the ICONKO server at ${cfg.mcpUrl}. Searching sends your search words to ICONKO. Signing in shares your name and email with ICONKO so it can check what your account includes, and the full-quality icons you download are recorded to deliver them and prevent abuse. Its tools only read data. See https://iconko.com/privacy.`
       : "This plugin contains instructions (Markdown) only. It runs no code, connects to no server and collects no data. If you also use the ICONKO plugin, see https://iconko.com/privacy.",
     "",
     "## Support",
@@ -101,7 +101,7 @@ for (const file of readdirSync(join(root, "openai")).filter(f => f.endsWith(".js
       mcpServers: {
         iconko: {
           type: "streamable-http",
-          url: MCP_URL,
+          url: cfg.mcpUrl,
           extensions: { "com.openai": { auth: { type: "oauth", client: { mode: "dcr" }, baseScopes: SCOPES } } }
         }
       }

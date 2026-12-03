@@ -95,6 +95,7 @@ check("extra plugins in plugins/ are complete and listed", () => {
 // scripts/build-openai.mjs). OpenAI limits lengths and doesn't allow plugins to
 // advertise prices, plans or upgrades.
 check("OpenAI listing settings fit OpenAI's rules", () => {
+  const mcpUrls = new Set();
   const PROMO = /\$\d|\bprice[sd]?\b|monthly plan|lifetime licen|\bupgrade|discount|free trial|\bsubscribe/i;
   for (const file of readdirSync(join(root, "openai")).filter(f => f.endsWith(".json"))) {
     const cfg = json(`openai/${file}`);
@@ -109,6 +110,9 @@ check("OpenAI listing settings fit OpenAI's rules", () => {
     for (const text of [i.displayName, i.shortDescription, i.longDescription, cfg.release_notes])
       assert.doesNotMatch(text, PROMO, `${file}: listing text mentions prices, plans or upgrades`);
     if (cfg.mcp) {
+      assert.match(cfg.mcpUrl ?? "", /^https:\/\/([a-z0-9-]+\.)?iconko\.com\/mcp$/, `${file}: mcpUrl must be an ICONKO MCP address`);
+      assert.ok(!mcpUrls.has(cfg.mcpUrl), `${file}: ${cfg.mcpUrl} is already used by another plugin (OpenAI needs one address per plugin)`);
+      mcpUrls.add(cfg.mcpUrl);
       const cases = cfg.review?.test_cases ?? {};
       assert.equal(cases.positive?.length, 5, `${file}: OpenAI needs exactly 5 positive test cases`);
       assert.equal(cases.negative?.length, 3, `${file}: OpenAI needs exactly 3 negative test cases`);
