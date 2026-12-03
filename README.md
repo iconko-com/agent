@@ -129,6 +129,18 @@ Make a 6-slide pitch deck for a coffee subscription with one ICONKO icon
 per slide.
 ```
 
+## More plugins
+
+Two focused plugins live in this repository too, each with its own skill
+and the same ICONKO connection:
+
+| Plugin | For | Install in Claude Code |
+| --- | --- | --- |
+| [Presentation Icons](plugins/presentation-icons) | Slide decks: PowerPoint, Google Slides, Keynote, HTML decks | `claude plugin install presentation-icons@iconko` |
+| [Website & App Icons](plugins/website-icons) | Landing pages, websites and app screens | `claude plugin install website-icons@iconko` |
+
+Add this repository's marketplace first (`claude plugin marketplace add iconko-com/agent`).
+
 ## Privacy and security
 
 The plugins connect to the hosted server at `https://iconko.com/mcp`.

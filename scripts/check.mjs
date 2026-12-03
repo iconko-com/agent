@@ -55,11 +55,40 @@ check("all plugin manifests and server.json share one version", () => {
   for (const file of [".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"]) {
     const market = json(file);
     versions[`${file} (metadata)`] = market.metadata.version;
-    for (const plugin of market.plugins) versions[`${file} (${plugin.name})`] = plugin.version;
+    for (const plugin of market.plugins.filter(p => p.name === "iconko")) versions[`${file} (${plugin.name})`] = plugin.version;
   }
   const distinct = new Set(Object.values(versions));
   assert.equal(distinct.size, 1, `versions differ: ${JSON.stringify(versions, null, 2)}`);
   assert.match([...distinct][0], /^\d+\.\d+\.\d+$/);
+});
+
+// Extra plugins in plugins/<name>/ (listed in .claude-plugin/marketplace.json),
+// each submitted to the directory on its own.
+check("extra plugins in plugins/ are complete and listed", () => {
+  const market = json(".claude-plugin/marketplace.json");
+  const dirs = existsSync(join(root, "plugins")) ? readdirSync(join(root, "plugins")) : [];
+  for (const dir of dirs) {
+    const base = `plugins/${dir}`;
+    const manifest = json(`${base}/.claude-plugin/plugin.json`);
+    assert.equal(manifest.name, dir, `${base}: plugin name should match its folder`);
+    const entry = market.plugins.find(p => p.name === manifest.name);
+    assert.ok(entry, `${base}: not listed in .claude-plugin/marketplace.json`);
+    assert.equal(entry.source, `./${base}`, `${base}: marketplace source`);
+    assert.equal(entry.version, manifest.version, `${base}: marketplace version differs from plugin.json`);
+    const server = json(`${base}/.mcp.json`).mcpServers.iconko;
+    assert.equal(server?.url, MCP_URL, `${base}/.mcp.json: should point at ${MCP_URL}`);
+    assert.equal(server?.headers, undefined, `${base}/.mcp.json: no stored credentials`);
+    assert.ok(existsSync(join(root, base, "LICENSE")), `${base}: LICENSE missing`);
+    const words = read(`${base}/README.md`).replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 40, `${base}/README.md: ${words} words, the directory needs 40+`);
+    for (const skill of readdirSync(join(root, base, "skills"))) {
+      const md = read(`${base}/skills/${skill}/SKILL.md`);
+      assert.match(md, new RegExp(`^---\\nname: ${skill}\\n`), `${base}/skills/${skill}: front matter name`);
+      assert.ok(existsSync(join(root, base, "skills", skill, "LICENSE")), `${base}/skills/${skill}: LICENSE missing`);
+    }
+  }
+  for (const plugin of market.plugins.filter(p => p.name !== "iconko"))
+    assert.ok(dirs.includes(plugin.name), `marketplace lists ${plugin.name} but plugins/${plugin.name} doesn't exist`);
 });
 
 check("every MCP config points at the ICONKO server, with no credentials", () => {
