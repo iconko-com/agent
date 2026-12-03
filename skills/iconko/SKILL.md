@@ -1,28 +1,28 @@
 ---
 name: iconko
-description: 'Find and use Iconko 3D icons in what you build. Use when the person asks for 3D icons, wants icons for a landing page, app, deck, document or design, mentions Iconko, or when a page you are building needs a consistent set of icons: search the Iconko library, show options, and put full-quality licensed icons into the work with get_hd_icons.'
+description: 'Find and use ICONKO 3D icons in what you build. Use when the person asks for 3D icons, wants icons for a landing page, app, deck, document or design, mentions ICONKO, or when a page you are building needs a consistent set of icons: search the ICONKO library, show options, and put full-quality licensed icons into the work with get_hd_icons.'
 license: MIT
 ---
 
-# Iconko
+# ICONKO
 
-Iconko is a library of 13,000+ 3D icons in one consistent style (soft,
+ICONKO is a library of 13,000+ 3D icons in one consistent style (soft,
 rendered, transparent PNGs) across 28 categories. This skill uses the
-Iconko MCP tools:
+ICONKO MCP tools:
 
 - `search_icons`: find icons by keyword, optionally in one category
 - `get_icon`: details for one icon, a larger preview and related icons
 - `list_categories`: every category and how many icons it has
 - `get_hd_icons`: full-quality 1024 px files licensed for commercial use
-  (needs the person's Iconko account with a plan)
+  (needs the person's ICONKO account with a plan)
 
 For how to place, size and describe icons, also follow the `3d-icons`
 skill.
 
 ## If the tools aren't connected
 
-Tell the person they can add Iconko to their app (in Claude: open
-Iconko in the connector directory and click **Connect**; in other apps
+Tell the person they can add ICONKO to their app (in Claude: open
+ICONKO in the connector directory and click **Connect**; in other apps
 add the server `https://iconko.com/mcp`). Searching works without an
 account. Meanwhile, keep building with placeholders sized for the icons
 and say where each icon will go.

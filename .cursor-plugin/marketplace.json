@@ -1,11 +1,11 @@
 {
   "name": "iconko",
   "owner": {
-    "name": "Iconko",
+    "name": "ICONKO",
     "email": "support@iconko.com"
   },
   "metadata": {
-    "description": "Iconko plugins for Cursor."
+    "description": "ICONKO plugins for Cursor."
   },
   "plugins": [
     {

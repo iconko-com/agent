@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-If you find a security problem in Iconko (the website, the MCP server at
+If you find a security problem in ICONKO (the website, the MCP server at
 `https://iconko.com/mcp`, sign-in, payments, or anything in this
 repository), email **support@iconko.com** with "Security" in the subject.
 
@@ -35,5 +35,5 @@ credit you when it's fixed if you'd like.
 
 Instructions (skills) and configuration only. No code runs on your
 machine: every plugin connects to the hosted server at
-`https://iconko.com/mcp`, which signs you in with your Iconko account
+`https://iconko.com/mcp`, which signs you in with your ICONKO account
 when a tool needs it. No tokens or credentials are stored here.

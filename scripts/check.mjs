@@ -62,7 +62,7 @@ check("all plugin manifests and server.json share one version", () => {
   assert.match([...distinct][0], /^\d+\.\d+\.\d+$/);
 });
 
-check("every MCP config points at the Iconko server, with no credentials", () => {
+check("every MCP config points at the ICONKO server, with no credentials", () => {
   const configs = {
     ".mcp.json": json(".mcp.json").mcpServers.iconko,
     "mcp.json": json("mcp.json").mcpServers.iconko,

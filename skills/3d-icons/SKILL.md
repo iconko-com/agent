@@ -1,6 +1,6 @@
 ---
 name: 3d-icons
-description: 'Use icons well in UI, slides and documents. Use whenever a page, landing page, app screen, dashboard, deck, email or document needs icons or illustrations: decide where icons actually help, pick one consistent style, size and space them, write alt text, load them fast, and only use images you are licensed to use. Works with any icon source; uses the Iconko tools for 3D icons when they are connected.'
+description: 'Use icons well in UI, slides and documents. Use whenever a page, landing page, app screen, dashboard, deck, email or document needs icons or illustrations: decide where icons actually help, pick one consistent style, size and space them, write alt text, load them fast, and only use images you are licensed to use. Works with any icon source; uses the ICONKO tools for 3D icons when they are connected.'
 license: MIT
 ---
 
@@ -101,13 +101,13 @@ Only use icons the person is allowed to use.
 - If you can't confirm a license, say so and suggest where to get
   licensed icons instead of using the image anyway.
 
-## 7. Using Iconko
+## 7. Using ICONKO
 
-If the Iconko tools (`search_icons`, `get_icon`, `list_categories`,
+If the ICONKO tools (`search_icons`, `get_icon`, `list_categories`,
 `get_hd_icons`) are available, they are a good source of consistent 3D
 icons: 13,000+ in one matching style. Follow the `iconko` skill for how
 to search, choose and insert them, and what to do when the person
-doesn't have an Iconko plan.
+doesn't have an ICONKO plan.
 
 If they aren't available, everything above still applies with the
 icons the project already has or the person provides.

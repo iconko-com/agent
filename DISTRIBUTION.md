@@ -1,6 +1,6 @@
-# Where Iconko is distributed
+# Where ICONKO is distributed
 
-Every place people can find or install Iconko, and where each one stands.
+Every place people can find or install ICONKO, and where each one stands.
 This file is the checklist: when a listing goes live, changes or needs
 updating, it changes here in the same commit.
 
@@ -8,7 +8,7 @@ updating, it changes here in the same commit.
 
 | Piece | Source of truth | Mirrors |
 |-------|-----------------|---------|
-| MCP server | `https://iconko.com/mcp` (searching is open; full-quality files need sign-in with Iconko) | [`server.json`](server.json) |
+| MCP server | `https://iconko.com/mcp` (searching is open; full-quality files need sign-in with ICONKO) | [`server.json`](server.json) |
 | `3d-icons` and `iconko` skills | [`iconko.com/.well-known/agent-skills/`](https://iconko.com/.well-known/agent-skills/index.json) | [`skills/`](skills) (checked weekly by the *Skill matches iconko.com* workflow) |
 | Plugins | This repository | Claude, Codex, Cursor, GitHub Copilot, Gemini CLI and Antigravity packaging |
 
@@ -33,8 +33,8 @@ up from another listing, nothing to submit, just confirm it appeared.
 
 | Where | What | Status |
 |-------|------|--------|
-| Claude (connector directory) | The Iconko connector: Claude app, Claude Code, Claude Desktop | To do |
-| Claude (plugin directory) | The Iconko plugin (both skills plus the connector), submitted at claude.ai/directory/manage. `claude plugin validate .` passes | To do |
+| Claude (connector directory) | The ICONKO connector: Claude app, Claude Code, Claude Desktop | To do |
+| Claude (plugin directory) | The ICONKO plugin (both skills plus the connector), submitted at claude.ai/directory/manage. `claude plugin validate .` passes | To do |
 | Claude Code plugin marketplace | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json): `claude plugin marketplace add iconko-com/agent` | Live Dec 3 |
 | Codex | `codex plugin marketplace add iconko-com/agent` | Live Dec 3 from GitHub; OpenAI directory: to do |
 | Cursor | [`.cursor-plugin`](.cursor-plugin); cursor.directory submission | To do |

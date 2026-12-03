@@ -1,10 +1,10 @@
 {
   "name": "iconko",
-  "displayName": "Iconko",
-  "version": "1.0.0",
-  "description": "3D icons for what Claude builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the Iconko MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
+  "displayName": "ICONKO",
+  "version": "1.0.1",
+  "description": "3D icons for what Claude builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the ICONKO MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
   "author": {
-    "name": "Iconko",
+    "name": "ICONKO",
     "email": "support@iconko.com",
     "url": "https://iconko.com"
   },

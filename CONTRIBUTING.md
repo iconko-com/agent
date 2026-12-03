@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This repository holds the Iconko skills and the
+Thanks for helping. This repository holds the ICONKO skills and the
 plugin packaging for Claude, Codex, Cursor, GitHub Copilot, Gemini CLI
 and Antigravity. The MCP server itself runs on iconko.com.
 
