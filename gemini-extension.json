@@ -1,0 +1,11 @@
+{
+  "name": "iconko",
+  "version": "1.0.0",
+  "description": "3D icons for what Gemini builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the Iconko MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
+  "mcpServers": {
+    "iconko": {
+      "httpUrl": "https://iconko.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

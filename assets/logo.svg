@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="face0" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fed7aa"/><stop offset="0.75" stop-color="#fb923c"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+<linearGradient id="edge0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#f97316"/></linearGradient><linearGradient id="face1" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#f0fdf4"/><stop offset="0.75" stop-color="#86efac"/><stop offset="1" stop-color="#86efac"/></linearGradient>
+<linearGradient id="edge1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#4ade80"/></linearGradient><linearGradient id="face2" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#f0f9ff"/><stop offset="0.75" stop-color="#7dd3fc"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+<linearGradient id="edge2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="face3" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fdf4ff"/><stop offset="0.75" stop-color="#f0abfc"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
+<linearGradient id="edge3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f5f3ee"/></linearGradient>
+<radialGradient id="rim" cx="0.3" cy="0.2" r="1"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.08"/></radialGradient>
+<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0.25"/></linearGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
+<rect x="3" y="3" width="1018" height="1018" rx="227" fill="none" stroke="#e7e5e4" stroke-width="6"/>
+<g>
+  <rect x="182" y="204" width="300" height="300" rx="84" fill="#292524" opacity="0.18" filter="url(#soft)"/>
+  <rect x="182" y="196" width="300" height="300" rx="84" fill="url(#edge0)"/>
+  <rect x="182" y="182" width="300" height="300" rx="84" fill="url(#face0)"/>
+  <rect x="182" y="182" width="300" height="300" rx="84" fill="url(#rim)"/>
+  <rect x="184" y="184" width="296" height="296" rx="82" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4"/>
+  <path d="M242 222 h120 a26 26 0 0 1 0 52 h-120 a26 26 0 0 1 0 -52 z" fill="url(#hl)"/>
+</g><g>
+  <rect x="542" y="204" width="300" height="300" rx="84" fill="#292524" opacity="0.18" filter="url(#soft)"/>
+  <rect x="542" y="196" width="300" height="300" rx="84" fill="url(#edge1)"/>
+  <rect x="542" y="182" width="300" height="300" rx="84" fill="url(#face1)"/>
+  <rect x="542" y="182" width="300" height="300" rx="84" fill="url(#rim)"/>
+  <rect x="544" y="184" width="296" height="296" rx="82" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4"/>
+  <path d="M602 222 h120 a26 26 0 0 1 0 52 h-120 a26 26 0 0 1 0 -52 z" fill="url(#hl)"/>
+</g><g>
+  <rect x="182" y="564" width="300" height="300" rx="84" fill="#292524" opacity="0.18" filter="url(#soft)"/>
+  <rect x="182" y="556" width="300" height="300" rx="84" fill="url(#edge2)"/>
+  <rect x="182" y="542" width="300" height="300" rx="84" fill="url(#face2)"/>
+  <rect x="182" y="542" width="300" height="300" rx="84" fill="url(#rim)"/>
+  <rect x="184" y="544" width="296" height="296" rx="82" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4"/>
+  <path d="M242 582 h120 a26 26 0 0 1 0 52 h-120 a26 26 0 0 1 0 -52 z" fill="url(#hl)"/>
+</g><g>
+  <rect x="542" y="564" width="300" height="300" rx="84" fill="#292524" opacity="0.18" filter="url(#soft)"/>
+  <rect x="542" y="556" width="300" height="300" rx="84" fill="url(#edge3)"/>
+  <rect x="542" y="542" width="300" height="300" rx="84" fill="url(#face3)"/>
+  <rect x="542" y="542" width="300" height="300" rx="84" fill="url(#rim)"/>
+  <rect x="544" y="544" width="296" height="296" rx="82" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4"/>
+  <path d="M602 582 h120 a26 26 0 0 1 0 52 h-120 a26 26 0 0 1 0 -52 z" fill="url(#hl)"/>
+</g>
+</svg>

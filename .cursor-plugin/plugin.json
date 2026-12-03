@@ -1,0 +1,23 @@
+{
+  "name": "iconko",
+  "displayName": "Iconko",
+  "version": "1.0.0",
+  "description": "3D icons for what Cursor's agent builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the Iconko MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
+  "author": {
+    "name": "Iconko",
+    "email": "support@iconko.com",
+    "url": "https://iconko.com"
+  },
+  "homepage": "https://iconko.com",
+  "repository": "https://github.com/iconko/agent",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "3d-icons",
+    "design",
+    "frontend",
+    "illustrations",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg"
+}

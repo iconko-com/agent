@@ -1,0 +1,38 @@
+{
+  "name": "iconko",
+  "version": "1.0.0",
+  "description": "3D icons for what Codex builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the Iconko MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
+  "author": {
+    "name": "Iconko",
+    "email": "support@iconko.com",
+    "url": "https://iconko.com"
+  },
+  "homepage": "https://iconko.com",
+  "repository": "https://github.com/iconko/agent",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "3d-icons",
+    "design",
+    "frontend",
+    "illustrations",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Iconko",
+    "shortDescription": "13,000+ 3D icons for the pages, apps and decks you build",
+    "longDescription": "Adds the free 3d-icons skill, which helps Codex use icons well (one style, the right sizes, alt text, fast loading and licensed sources), and the Iconko MCP server, which searches 13,000+ 3D icons and returns full-quality 1024px files licensed for commercial use. The skill and searching work without an account; full-quality files need an Iconko plan.",
+    "developerName": "Iconko",
+    "category": "Coding",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://iconko.com",
+    "privacyPolicyURL": "https://iconko.com/privacy",
+    "termsOfServiceURL": "https://iconko.com/license",
+    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png"
+  }
+}

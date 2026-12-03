@@ -1,0 +1,16 @@
+{
+  "name": "iconko",
+  "owner": {
+    "name": "Iconko",
+    "email": "support@iconko.com"
+  },
+  "metadata": {
+    "description": "Iconko plugins for Cursor."
+  },
+  "plugins": [
+    {
+      "name": "iconko",
+      "source": "."
+    }
+  ]
+}

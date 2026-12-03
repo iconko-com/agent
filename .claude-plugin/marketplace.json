@@ -1,0 +1,31 @@
+{
+  "name": "iconko",
+  "owner": {
+    "name": "Iconko",
+    "email": "support@iconko.com"
+  },
+  "metadata": {
+    "description": "3D icons for coding agents: the free 3d-icons and iconko skills plus the Iconko MCP server (13,000+ 3D icons, full-quality licensed files).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "iconko",
+      "source": "./",
+      "description": "3D icons for coding agents: the free 3d-icons and iconko skills plus the Iconko MCP server (13,000+ 3D icons, full-quality licensed files).",
+      "version": "1.0.0",
+      "category": "Development",
+      "homepage": "https://iconko.com",
+      "repository": "https://github.com/iconko/agent",
+      "license": "MIT",
+      "keywords": [
+        "icons",
+        "3d-icons",
+        "design",
+        "frontend",
+        "illustrations",
+        "mcp"
+      ]
+    }
+  ]
+}

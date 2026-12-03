@@ -1,0 +1,128 @@
+/*
+ * Checks that keep this repository's packaging consistent:
+ *   node scripts/check.mjs            the files themselves (runs on every change)
+ */
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = path => readFileSync(join(root, path), "utf8");
+const json = path => JSON.parse(read(path));
+const MCP_URL = "https://iconko.com/mcp";
+let failures = 0;
+const check = (name, fn) => {
+  try {
+    fn();
+    console.log(`ok    ${name}`);
+  } catch (error) {
+    failures++;
+    console.log(`FAIL  ${name}\n      ${error.message.split("\n").join("\n      ")}`);
+    // In GitHub Actions, also as an annotation (readable without the log).
+    if (process.env.GITHUB_ACTIONS) console.log(`::error title=${name}::${error.message.replace(/\n/g, " ")}`);
+  }
+};
+
+// Every file in the repository except .git.
+const files = (dir = root) =>
+  readdirSync(dir).flatMap(name => {
+    const path = join(dir, name);
+    if (name === ".git" || name === "node_modules") return [];
+    return statSync(path).isDirectory() ? files(path) : [relative(root, path)];
+  });
+const all = files();
+
+check("every JSON file parses", () => {
+  for (const file of all.filter(f => f.endsWith(".json"))) {
+    try {
+      JSON.parse(read(file));
+    } catch (error) {
+      throw new Error(`${file}: ${error.message}`);
+    }
+  }
+});
+
+const MANIFESTS = [
+  ".claude-plugin/plugin.json",
+  ".cursor-plugin/plugin.json",
+  ".codex-plugin/plugin.json",
+  ".github/plugin/plugin.json",
+  "gemini-extension.json",
+  "server.json"
+];
+check("all plugin manifests and server.json share one version", () => {
+  const versions = Object.fromEntries(MANIFESTS.map(file => [file, json(file).version]));
+  for (const file of [".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"]) {
+    const market = json(file);
+    versions[`${file} (metadata)`] = market.metadata.version;
+    for (const plugin of market.plugins) versions[`${file} (${plugin.name})`] = plugin.version;
+  }
+  const distinct = new Set(Object.values(versions));
+  assert.equal(distinct.size, 1, `versions differ: ${JSON.stringify(versions, null, 2)}`);
+  assert.match([...distinct][0], /^\d+\.\d+\.\d+$/);
+});
+
+check("every MCP config points at the Iconko server, with no credentials", () => {
+  const configs = {
+    ".mcp.json": json(".mcp.json").mcpServers.iconko,
+    "mcp.json": json("mcp.json").mcpServers.iconko,
+    "mcp_config.json": json("mcp_config.json").mcpServers.iconko,
+    "gemini-extension.json": json("gemini-extension.json").mcpServers.iconko
+  };
+  for (const [file, config] of Object.entries(configs)) {
+    assert.ok(config, `${file}: no "iconko" server`);
+    const url = config.url || config.httpUrl || config.serverUrl;
+    assert.equal(url, MCP_URL, `${file}: points at ${url}`);
+    assert.equal(config.headers, undefined, `${file}: plugins sign in with OAuth, never a stored header`);
+    assert.equal(config.command, undefined, `${file}: use the remote server, not a local command`);
+  }
+  const remote = json("server.json").remotes[0];
+  assert.equal(remote.url, MCP_URL);
+});
+
+check("no tokens or secrets anywhere", () => {
+  const patterns = [
+        [/Bearer\s+(?!\$\{|<|YOUR|your)[A-Za-z0-9._-]{16,}/, "a literal Bearer token"],
+    [/gh[pousr]_[A-Za-z0-9]{30,}/, "a GitHub token"],
+    [/sk-[A-Za-z0-9]{20,}/, "an API key"]
+  ];
+  for (const file of all.filter(f => !/\.(png|jpg|webp|gif|ico|woff2?)$/.test(f))) {
+    const text = read(file);
+    for (const [pattern, what] of patterns) {
+      assert.ok(!pattern.test(text), `${file} contains ${what}`);
+    }
+  }
+});
+
+check("skills: folder name matches the skill name, and each has a license", () => {
+  for (const name of readdirSync(join(root, "skills"))) {
+    const skill = read(`skills/${name}/SKILL.md`);
+    const front = skill.match(/^---\n([\s\S]*?)\n---/);
+    assert.ok(front, `skills/${name}: no frontmatter`);
+    assert.match(front[1], new RegExp(`^name: ${name}$`, "m"), `skills/${name}: name doesn't match the folder`);
+    assert.match(front[1], /^description: .{40,}/m, `skills/${name}: description missing or too short`);
+    assert.ok(existsSync(join(root, `skills/${name}/LICENSE`)), `skills/${name}: no LICENSE`);
+  }
+});
+
+check("files the manifests point to exist", () => {
+  const codex = json(".codex-plugin/plugin.json");
+  const paths = [
+    codex.skills,
+    codex.mcpServers,
+    codex.interface.logo,
+    codex.interface.composerIcon,
+    ...(codex.interface.screenshots || []),
+    json(".github/plugin/plugin.json").skills,
+    json(".github/plugin/plugin.json").mcpServers,
+    json(".cursor-plugin/plugin.json").logo,
+    json("gemini-extension.json").contextFileName
+  ].filter(Boolean);
+  for (const path of paths) assert.ok(existsSync(join(root, path)), `missing: ${path}`);
+});
+
+if (failures) {
+  console.log(`\n${failures} check(s) failed.`);
+  process.exit(1);
+}
+console.log("\nAll checks passed.");
