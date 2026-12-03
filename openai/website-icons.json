@@ -1,0 +1,19 @@
+{
+  "source": "plugins/website-icons",
+  "skills": ["website-icons"],
+  "mcp": false,
+  "category": "Developer Tools",
+  "capabilities": [],
+  "interface": {
+    "displayName": "Website & App Icons",
+    "shortDescription": "Icons for websites and apps",
+    "longDescription": "A skill for adding icons to websites, landing pages and app screens: hero sections, feature grids, how-it-works steps, pricing sections, onboarding, empty states, error pages and emails, in HTML, React, Next.js, Vue, Svelte, Tailwind or mobile apps.\n\nIt helps the model put icons where they help, size them for phone and desktop, add the files to the project as local assets, write markup with width, height, alt text and lazy loading, check dark mode, keep pages fast, and use only licensed images.\n\nWorks with any icon source. When the ICONKO plugin is also installed, it uses ICONKO's 3D icons.",
+    "defaultPrompt": [
+      "Build a landing page for my pet-sitting business with an icon for each service.",
+      "Add icons to the feature grid and the how-it-works steps on this page.",
+      "Give each empty state in this app a friendly icon."
+    ]
+  },
+  "keywords": ["website", "landing page", "web design", "app design", "ui", "frontend", "react", "nextjs", "tailwind", "icons", "3d icons"],
+  "release_notes": "First release: the website-icons skill for icons on websites and app screens."
+}

@@ -91,6 +91,34 @@ check("extra plugins in plugins/ are complete and listed", () => {
     assert.ok(dirs.includes(plugin.name), `marketplace lists ${plugin.name} but plugins/${plugin.name} doesn't exist`);
 });
 
+// Listing settings for OpenAI's plugin directory (openai/*.json, built by
+// scripts/build-openai.mjs). OpenAI limits lengths and doesn't allow plugins to
+// advertise prices, plans or upgrades.
+check("OpenAI listing settings fit OpenAI's rules", () => {
+  const PROMO = /\$\d|\bprice[sd]?\b|monthly plan|lifetime licen|\bupgrade|discount|free trial|\bsubscribe/i;
+  for (const file of readdirSync(join(root, "openai")).filter(f => f.endsWith(".json"))) {
+    const cfg = json(`openai/${file}`);
+    const i = cfg.interface;
+    assert.ok(existsSync(join(root, cfg.source, ".claude-plugin/plugin.json")), `${file}: source ${cfg.source} has no plugin`);
+    for (const skill of cfg.skills) assert.ok(existsSync(join(root, cfg.source, "skills", skill, "SKILL.md")), `${file}: skill ${skill} missing`);
+    assert.ok(i.displayName.length <= 30, `${file}: displayName over 30 characters`);
+    assert.ok(i.shortDescription.length <= 30, `${file}: shortDescription over 30 characters`);
+    assert.ok(i.longDescription.length <= 4000, `${file}: longDescription over 4000 characters`);
+    assert.ok(i.defaultPrompt.length <= 3 && i.defaultPrompt.every(p => p.length <= 128), `${file}: at most 3 prompts of 128 characters`);
+    assert.ok(cfg.keywords.length <= 25, `${file}: at most 25 keywords`);
+    for (const text of [i.displayName, i.shortDescription, i.longDescription, cfg.release_notes])
+      assert.doesNotMatch(text, PROMO, `${file}: listing text mentions prices, plans or upgrades`);
+    if (cfg.mcp) {
+      const cases = cfg.review?.test_cases ?? {};
+      assert.equal(cases.positive?.length, 5, `${file}: OpenAI needs exactly 5 positive test cases`);
+      assert.equal(cases.negative?.length, 3, `${file}: OpenAI needs exactly 3 negative test cases`);
+      for (const c of cases.positive) assert.ok(c.tools_triggered && c.expected_behavior, `${file}: "${c.description}" needs tools_triggered and expected_behavior`);
+    } else {
+      assert.equal(cfg.review, undefined, `${file}: skills-only plugins have no review cases`);
+    }
+  }
+});
+
 check("every MCP config points at the ICONKO server, with no credentials", () => {
   const configs = {
     ".mcp.json": json(".mcp.json").mcpServers.iconko,

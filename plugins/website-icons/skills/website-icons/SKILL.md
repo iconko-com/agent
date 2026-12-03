@@ -122,8 +122,8 @@ consistent style:
    reference the local files. Don't link to the full-quality URLs from
    the page; they belong to the person's account.
 4. Previews from `search_icons` are for choosing only. If
-   `get_hd_icons` reports that the person has no plan, tell them that
-   full-quality icons need an ICONKO plan, and build the page with
+   `get_hd_icons` reports that full-quality icons aren't available on the
+   person's account, tell them so, and build the page with
    marked placeholders of the right size where the icons will go.
 
 ## Before you call it done

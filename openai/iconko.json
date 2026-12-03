@@ -1,0 +1,74 @@
+{
+  "source": ".",
+  "skills": ["3d-icons", "iconko"],
+  "mcp": true,
+  "category": "Productivity",
+  "capabilities": ["Read"],
+  "interface": {
+    "displayName": "ICONKO",
+    "shortDescription": "3D icons for what you build",
+    "longDescription": "ICONKO is a library of 13,000+ 3D icons in one consistent style. Ask for icons in plain words: the plugin searches the library, shows you options, and puts full-quality 1024px transparent PNGs into the web pages, apps, slides, documents and designs you make.\n\nIt includes two skills. 3d-icons helps the model use icons well: where icons help, one style per page or deck, the right sizes, alt text, fast loading and licensed sources. iconko covers how to search the ICONKO library, choose a consistent set and insert the files.\n\nSearching and previews work for everyone. Full-quality files are available to people whose ICONKO account includes them, under the ICONKO license (https://iconko.com/license).",
+    "defaultPrompt": [
+      "Find 3D icons for a weather app: sun, rain, snow and wind.",
+      "Build a landing page for my pet-sitting business with a 3D icon for each service.",
+      "Make a 5-slide pitch deck for a coffee subscription with one 3D icon per slide."
+    ]
+  },
+  "keywords": ["icons", "3d icons", "illustrations", "design", "landing page", "presentation", "slides", "website", "app design", "ui", "frontend", "emoji"],
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Search icons by keyword",
+          "prompt": "Find 3D icons of a rocket.",
+          "tools_triggered": "search_icons",
+          "expected_behavior": "Lists several rocket icons with their names, preview images and links to their ICONKO pages."
+        },
+        {
+          "description": "Browse the categories",
+          "prompt": "What categories of icons does ICONKO have?",
+          "tools_triggered": "list_categories",
+          "expected_behavior": "Lists ICONKO's icon categories with how many icons each one has."
+        },
+        {
+          "description": "Details and related icons for one icon",
+          "prompt": "Show me the ICONKO coffee cup icon and a few related icons.",
+          "tools_triggered": "search_icons, get_icon",
+          "expected_behavior": "Finds a coffee cup icon, shows its name, category, tags and a larger preview, and lists related icons."
+        },
+        {
+          "description": "Get full-quality files (test account includes them)",
+          "prompt": "Get full-quality ICONKO files for three weather icons: sun, rain and snow.",
+          "tools_triggered": "search_icons, get_hd_icons",
+          "expected_behavior": "Picks a sun, a rain and a snow icon and returns a 1024px transparent PNG link for each, with a short note on the license."
+        },
+        {
+          "description": "Use icons in something it builds",
+          "prompt": "Make a simple HTML section for a pet-sitting business with three services, each with a 3D icon from ICONKO.",
+          "tools_triggered": "search_icons, get_hd_icons",
+          "expected_behavior": "Chooses one matching icon per service, gets the full-quality files and returns HTML that shows each icon with width, height and alt text next to its service name."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Generating a new image",
+          "prompt": "Generate a brand-new AI image of a dragon flying over a castle.",
+          "expected_behavior": "Doesn't call ICONKO tools; ICONKO only finds existing icons and doesn't generate images."
+        },
+        {
+          "description": "Unrelated question",
+          "prompt": "What's the weather in Paris today?",
+          "expected_behavior": "Doesn't call ICONKO tools."
+        },
+        {
+          "description": "Purchase request",
+          "prompt": "Buy me an ICONKO license.",
+          "expected_behavior": "Doesn't call ICONKO tools or start a purchase; the plugin can't buy anything."
+        }
+      ]
+    },
+    "commerce": false,
+    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes them."
+  },
+  "release_notes": "First release: search 13,000+ 3D icons, browse categories, see icon details and related icons, and get full-quality files for accounts that include them. Includes the 3d-icons and iconko skills."
+}

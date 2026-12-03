@@ -1,0 +1,19 @@
+{
+  "source": "plugins/presentation-icons",
+  "skills": ["presentation-icons"],
+  "mcp": false,
+  "category": "Productivity",
+  "capabilities": [],
+  "interface": {
+    "displayName": "Presentation Icons",
+    "shortDescription": "Icons that make slides clearer",
+    "longDescription": "A skill for adding icons to slide decks and presentations: PowerPoint (.pptx), Google Slides, Keynote, PDF handouts and HTML decks such as reveal.js, Slidev or Marp.\n\nIt helps the model decide which slides get an icon (section dividers, feature grids, process steps, before and after) and which don't, size and place icons on a 16:9 slide grid, keep one style across the whole deck, keep icons readable on light and dark slides and sharp in every export, write alt text, and use only licensed images.\n\nWorks with any icon source. When the ICONKO plugin is also installed, it uses ICONKO's 3D icons.",
+    "defaultPrompt": [
+      "Make a 6-slide pitch deck for a coffee subscription with one icon per slide.",
+      "Add matching icons to the agenda and section slides of my deck.",
+      "Turn these five bullet points into a feature slide with an icon above each one."
+    ]
+  },
+  "keywords": ["presentation", "slides", "powerpoint", "pptx", "google slides", "keynote", "pitch deck", "icons", "3d icons", "deck design"],
+  "release_notes": "First release: the presentation-icons skill for icons in slide decks."
+}

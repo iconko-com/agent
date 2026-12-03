@@ -124,8 +124,8 @@ consistent style, which suits decks well:
    full-quality PNG into the deck's folder or embed it in the file,
    and use the icon names in the alt text.
 4. Previews from `search_icons` are for choosing only. If
-   `get_hd_icons` reports that the person has no plan, tell them that
-   full-quality icons need an ICONKO plan, and build the deck with
+   `get_hd_icons` reports that full-quality icons aren't available on the
+   person's account, tell them so, and build the deck with
    marked placeholders where the icons will go.
 
 ## Before you call it done

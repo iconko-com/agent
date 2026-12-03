@@ -57,3 +57,19 @@ up from another listing, nothing to submit, just confirm it appeared.
 |-------|-------------------|--------|
 | Skills Directory | Submit form (repository link) | To do |
 | skills.sh | Indexed from GitHub | To do |
+
+### OpenAI plugin directory (ChatGPT and Codex)
+
+Built with `node scripts/build-openai.mjs` into `dist/openai/*.zip` (not committed)
+from the same skills, with listing settings in `openai/*.json`. Upload each ZIP at
+platform.openai.com/plugins.
+
+| Plugin | Package | Notes |
+|--------|---------|-------|
+| ICONKO | `iconko-<version>.zip` | Skills + the ICONKO MCP server (OAuth, DCR). 5 positive and 3 negative review cases are in the package; add the demo video link and reviewer login in the portal. Domain check: put the portal's token in Render as `OPENAI_APPS_CHALLENGE` (served at /.well-known/openai-apps-challenge). |
+| Presentation Icons | `presentation-icons-<version>.zip` | Skills only (OpenAI allows one plugin per server domain). |
+| Website & App Icons | `website-icons-<version>.zip` | Skills only. |
+
+OpenAI doesn't allow plugins to show plans, prices or purchase links, so the
+server answers ChatGPT and Codex without them when an account has no full-quality
+access; `scripts/check.mjs` keeps prices and upgrade wording out of the listings.

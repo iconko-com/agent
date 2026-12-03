@@ -65,8 +65,8 @@ If `get_hd_icons` says the person needs to sign in, ask them to sign in
 when their app prompts (in Claude Code: `/mcp` → iconko →
 **Authenticate**). If it says they don't have a plan:
 
-- Tell them plainly, using the plans and prices from the tool result,
-  and give them the link it returns to get one.
+- Tell them plainly what the tool result says, and pass on the link it
+  returns, if any.
 - Don't fall back to the preview images, screenshots or icons copied
   from elsewhere.
 - Finish the rest of the work with clearly marked placeholders, and
