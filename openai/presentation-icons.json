@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Presentation Icons",
     "shortDescription": "Icons that make slides clearer",
-    "longDescription": "A skill for adding icons to slide decks and presentations: PowerPoint (.pptx), Google Slides, Keynote, PDF handouts and HTML decks such as reveal.js, Slidev or Marp.\n\nIt helps the model decide which slides get an icon (section dividers, feature grids, process steps, before and after) and which don't, size and place icons on a 16:9 slide grid, keep one style across the whole deck, keep icons readable on light and dark slides and sharp in every export, write alt text, and use only licensed images.\n\nIt also connects to ICONKO, a library of 13,000+ 3D icons in one consistent style: the model can search it, show options and put full-quality transparent PNGs into your work. Searching and previews work for everyone; full-quality files are available to people whose ICONKO account includes them. The skill also works with any other icon source.",
+    "longDescription": "A skill for adding icons to slide decks and presentations: PowerPoint (.pptx), Google Slides, Keynote, PDF handouts and HTML decks such as reveal.js, Slidev or Marp.\n\nIt helps the model decide which slides get an icon (section dividers, feature grids, process steps, before and after) and which don't, size and place icons on a 16:9 slide grid, keep one style across the whole deck, keep icons readable on light and dark slides and sharp in every export, write alt text, and use only licensed images.\n\nIt also connects to ICONKO, a library of 13,000+ 3D icons in one consistent style: the model can search it, show options and put full-quality transparent PNGs into your work. It works with an ICONKO account that includes ICONKO in AI apps; you sign in when you connect. The skill also works with any other icon source.",
     "defaultPrompt": [
       "Make a 6-slide pitch deck for a coffee subscription with one icon per slide.",
       "Add matching icons to the agenda and section slides of my deck.",
@@ -85,6 +85,6 @@
       ]
     },
     "commerce": false,
-    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes them."
+    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes ICONKO in AI apps."
   }
 }

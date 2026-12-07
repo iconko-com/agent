@@ -8,7 +8,7 @@ updating, it changes here in the same commit.
 
 | Piece | Source of truth | Mirrors |
 |-------|-----------------|---------|
-| MCP server | `https://iconko.com/mcp` (searching is open; full-quality files need sign-in with ICONKO) | [`server.json`](server.json) |
+| MCP server | `https://iconko.com/mcp` (sign in with an ICONKO account with a plan when connecting) | [`server.json`](server.json) |
 | `3d-icons` and `iconko` skills | [`iconko.com/.well-known/agent-skills/`](https://iconko.com/.well-known/agent-skills/index.json) | [`skills/`](skills) (checked weekly by the *Skill matches iconko.com* workflow) |
 | Plugins | This repository | Claude, Codex, Cursor, GitHub Copilot, Gemini CLI and Antigravity packaging |
 

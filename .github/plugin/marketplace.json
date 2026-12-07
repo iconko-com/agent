@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "3D icons for coding agents: the free 3d-icons and iconko skills plus the ICONKO MCP server (13,000+ 3D icons, full-quality licensed files).",
-    "version": "1.0.2"
+    "version": "1.0.3"
   },
   "plugins": [
     {
       "name": "iconko",
       "source": "./",
       "description": "3D icons for coding agents: the free 3d-icons and iconko skills plus the ICONKO MCP server (13,000+ 3D icons, full-quality licensed files).",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "Development",
       "homepage": "https://iconko.com",
       "repository": "https://github.com/iconko-com/agent",

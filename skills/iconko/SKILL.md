@@ -14,7 +14,8 @@ ICONKO MCP tools:
 - `get_icon`: details for one icon, a larger preview and related icons
 - `list_categories`: every category and how many icons it has
 - `get_hd_icons`: full-quality 1024 px files licensed for commercial use
-  (needs the person's ICONKO account with a plan)
+
+All four need the person's ICONKO account with a plan.
 
 For how to place, size and describe icons, also follow the `3d-icons`
 skill.
@@ -23,8 +24,8 @@ skill.
 
 Tell the person they can add ICONKO to their app (in Claude: open
 ICONKO in the connector directory and click **Connect**; in other apps
-add the server `https://iconko.com/mcp`). Searching works without an
-account. Meanwhile, keep building with placeholders sized for the icons
+add the server `https://iconko.com/mcp`). It needs an ICONKO account
+with a plan. Meanwhile, keep building with placeholders sized for the icons
 and say where each icon will go.
 
 ## 1. Search
@@ -61,9 +62,9 @@ commercial projects under their plan.
 
 ## 4. When the person has no plan
 
-If `get_hd_icons` says the person needs to sign in, ask them to sign in
-when their app prompts (in Claude Code: `/mcp` → iconko →
-**Authenticate**). If it says they don't have a plan:
+If the ICONKO tools ask the person to sign in, ask them to sign in when
+their app prompts (in Claude Code: `/mcp` → iconko → **Authenticate**).
+If a tool says they don't have a plan:
 
 - Tell them plainly what the tool result says, and pass on the link it
   returns, if any.

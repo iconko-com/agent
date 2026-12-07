@@ -49,16 +49,14 @@ allowed to use, so the result looks designed and is safe to ship.
 |-------|--------------|------|
 | [**`3d-icons` skill**](skills/3d-icons/SKILL.md) | Helps your agent use icons well: where they help, one style, the right sizes, alt text, fast loading and licensed sources | Free, no account |
 | [**`iconko` skill**](skills/iconko/SKILL.md) | How your agent searches ICONKO, shows options and puts licensed icons into the work | Free (the skill itself) |
-| **ICONKO MCP server** | Your agent searches 13,000+ 3D icons and previews them | Free, no account |
-| **Full-quality files** (`get_hd_icons`) | 1024px transparent PNGs licensed for commercial use | [ICONKO plan](https://iconko.com/dashboard/billing?utm_source=github&utm_medium=readme) |
+| **ICONKO MCP server** | Your agent searches 13,000+ 3D icons and puts full-quality 1024px transparent PNGs, licensed for commercial use, into its work | [ICONKO plan](https://iconko.com/dashboard/billing?utm_source=github&utm_medium=readme) |
 
 ## Quick start
 
 ### Claude (web, desktop, mobile)
 
-Add ICONKO from Claude's directory and click **Connect**. Searching works
-straight away; when you want full-quality icons, sign in to ICONKO,
-choose a plan and click **Allow**.
+Add ICONKO from Claude's directory and click **Connect**: sign in to
+ICONKO, choose a plan if you don't have one yet, and click **Allow**.
 
 ### Claude Code
 
@@ -75,15 +73,15 @@ Or add only the server:
 claude mcp add --scope user --transport http iconko https://iconko.com/mcp
 ```
 
-To get full-quality icons, type `/mcp`, pick `iconko` and choose
-**Authenticate**: an ICONKO page opens where you sign in, choose a plan
-(if you don't have one yet) and click **Allow**.
+Then type `/mcp`, pick `iconko` and choose **Authenticate**: an ICONKO
+page opens where you sign in, choose a plan (if you don't have one yet)
+and click **Allow**.
 
 ### Other apps
 
 The server is hosted at `https://iconko.com/mcp` (Streamable HTTP). Apps
-sign in with your ICONKO account when needed: no token to copy.
-Connecting your account needs an ICONKO plan; searching doesn't.
+ask you to sign in with your ICONKO account when you connect: no token
+to copy. Using the server needs an ICONKO plan.
 
 | App | How |
 |-----|-----|
@@ -91,7 +89,7 @@ Connecting your account needs an ICONKO plan; searching doesn't.
 | **Cursor** | Settings → MCP → Add server → `https://iconko.com/mcp`, or install the plugin from this repository |
 | **GitHub Copilot** (VS Code) | Command Palette → **MCP: Add Server** → HTTP → `https://iconko.com/mcp` |
 | **GitHub Copilot CLI** | `copilot plugin install iconko-com/agent` |
-| **Gemini CLI** | `gemini extensions install https://github.com/iconko-com/agent`, then `/mcp auth iconko` for full-quality icons |
+| **Gemini CLI** | `gemini extensions install https://github.com/iconko-com/agent`, then `/mcp auth iconko` |
 | **Any other MCP client** | Add `https://iconko.com/mcp` and sign in when asked |
 
 ### Only the skills

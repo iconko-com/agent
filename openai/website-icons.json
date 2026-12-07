@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Website & App Icons",
     "shortDescription": "Icons for websites and apps",
-    "longDescription": "A skill for adding icons to websites, landing pages and app screens: hero sections, feature grids, how-it-works steps, pricing sections, onboarding, empty states, error pages and emails, in HTML, React, Next.js, Vue, Svelte, Tailwind or mobile apps.\n\nIt helps the model put icons where they help, size them for phone and desktop, add the files to the project as local assets, write markup with width, height, alt text and lazy loading, check dark mode, keep pages fast, and use only licensed images.\n\nIt also connects to ICONKO, a library of 13,000+ 3D icons in one consistent style: the model can search it, show options and put full-quality transparent PNGs into your work. Searching and previews work for everyone; full-quality files are available to people whose ICONKO account includes them. The skill also works with any other icon source.",
+    "longDescription": "A skill for adding icons to websites, landing pages and app screens: hero sections, feature grids, how-it-works steps, pricing sections, onboarding, empty states, error pages and emails, in HTML, React, Next.js, Vue, Svelte, Tailwind or mobile apps.\n\nIt helps the model put icons where they help, size them for phone and desktop, add the files to the project as local assets, write markup with width, height, alt text and lazy loading, check dark mode, keep pages fast, and use only licensed images.\n\nIt also connects to ICONKO, a library of 13,000+ 3D icons in one consistent style: the model can search it, show options and put full-quality transparent PNGs into your work. It works with an ICONKO account that includes ICONKO in AI apps; you sign in when you connect. The skill also works with any other icon source.",
     "defaultPrompt": [
       "Build a landing page for my pet-sitting business with an icon for each service.",
       "Add icons to the feature grid and the how-it-works steps on this page.",
@@ -86,6 +86,6 @@
       ]
     },
     "commerce": false,
-    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes them."
+    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes ICONKO in AI apps."
   }
 }

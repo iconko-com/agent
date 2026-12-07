@@ -1,6 +1,6 @@
 {
   "name": "iconko",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "3D icons for what Codex builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the ICONKO MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
   "author": {
     "name": "ICONKO",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "ICONKO",
     "shortDescription": "13,000+ 3D icons for the pages, apps and decks you build",
-    "longDescription": "Adds the free 3d-icons skill, which helps Codex use icons well (one style, the right sizes, alt text, fast loading and licensed sources), and the ICONKO MCP server, which searches 13,000+ 3D icons and returns full-quality 1024px files licensed for commercial use. The skill and searching work without an account; full-quality files are available to people whose ICONKO account includes them.",
+    "longDescription": "Adds the free 3d-icons skill, which helps Codex use icons well (one style, the right sizes, alt text, fast loading and licensed sources), and the ICONKO MCP server, which searches 13,000+ 3D icons and returns full-quality 1024px files licensed for commercial use. The skill works on its own; the MCP server needs an ICONKO account with a plan, and asks you to sign in when you connect.",
     "developerName": "ICONKO",
     "category": "Coding",
     "capabilities": [

@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "ICONKO",
     "shortDescription": "3D icons for what you build",
-    "longDescription": "ICONKO is a library of 13,000+ 3D icons in one consistent style. Ask for icons in plain words: the plugin searches the library, shows you options, and puts full-quality 1024px transparent PNGs into the web pages, apps, slides, documents and designs you make.\n\nIt includes two skills. 3d-icons helps the model use icons well: where icons help, one style per page or deck, the right sizes, alt text, fast loading and licensed sources. iconko covers how to search the ICONKO library, choose a consistent set and insert the files.\n\nSearching and previews work for everyone. Full-quality files are available to people whose ICONKO account includes them, under the ICONKO license (https://iconko.com/license).",
+    "longDescription": "ICONKO is a library of 13,000+ 3D icons in one consistent style. Ask for icons in plain words: the plugin searches the library, shows you options, and puts full-quality 1024px transparent PNGs into the web pages, apps, slides, documents and designs you make.\n\nIt includes two skills. 3d-icons helps the model use icons well: where icons help, one style per page or deck, the right sizes, alt text, fast loading and licensed sources. iconko covers how to search the ICONKO library, choose a consistent set and insert the files.\n\nIt works with an ICONKO account that includes ICONKO in AI apps; you sign in when you connect. Icons are used under the ICONKO license (https://iconko.com/license).",
     "defaultPrompt": [
       "Find 3D icons for a weather app: sun, rain, snow and wind.",
       "Build a landing page for my pet-sitting business with a 3D icon for each service.",
@@ -86,8 +86,8 @@
       ]
     },
     "commerce": false,
-    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes them."
+    "commerce_description": "The plugin doesn't sell anything or process payments. It searches the icon library and returns full-quality files when the person's ICONKO account already includes ICONKO in AI apps."
   },
-  "release_notes": "First release: search 13,000+ 3D icons, browse categories, see icon details and related icons, and get full-quality files for accounts that include them. Includes the 3d-icons and iconko skills.",
+  "release_notes": "First release: search 13,000+ 3D icons, browse categories, see icon details and related icons, and get full-quality files, for ICONKO accounts that include ICONKO in AI apps. Includes the 3d-icons and iconko skills.",
   "mcpUrl": "https://iconko.com/mcp"
 }

@@ -11,7 +11,7 @@ straight into what it builds for you.
 | Piece | What it does | Cost |
 | --- | --- | --- |
 | `presentation-icons` skill | Which slides get an icon, sizes for a 16:9 slide, one style across the deck, keeping icons sharp in PowerPoint, Google Slides, Keynote, PDF and HTML decks, alt text, and licensing. Works with any icon source. | Free |
-| ICONKO MCP server (`https://iconko.com/mcp`) | Tools to search the library (`search_icons`, `get_icon`, `list_categories`) and to get full-quality 1024px transparent PNGs (`get_hd_icons`). | Searching is free. Full-quality icons need an ICONKO Monthly plan or a lifetime license. |
+| ICONKO MCP server (`https://iconko.com/mcp`) | Tools to search the library (`search_icons`, `get_icon`, `list_categories`) and to get full-quality 1024px transparent PNGs (`get_hd_icons`). | Needs an ICONKO Monthly plan or a lifetime license. |
 
 The MCP server's tools only read data. They don't change anything in
 your projects or accounts.

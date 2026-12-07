@@ -1,7 +1,7 @@
 {
   "name": "presentation-icons",
   "displayName": "Presentation Icons",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "3D icons for slide decks and presentations: PowerPoint, Google Slides, Keynote and HTML decks. A presentation-icons skill (which slides get icons, sizes on the slide grid, one style per deck, sharp exports, alt text) plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
   "author": {
     "name": "ICONKO",

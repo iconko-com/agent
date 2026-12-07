@@ -11,7 +11,7 @@ straight into what it builds for you.
 | Piece | What it does | Cost |
 | --- | --- | --- |
 | `website-icons` skill | Where icons help on a page, sizes for phone and desktop, adding files to the project, markup with width, height, alt text and lazy loading (HTML, Next.js, mobile apps, email), dark mode, page speed, and licensing. Works with any icon source. | Free |
-| ICONKO MCP server (`https://iconko.com/mcp`) | Tools to search the library (`search_icons`, `get_icon`, `list_categories`) and to get full-quality 1024px transparent PNGs (`get_hd_icons`). | Searching is free. Full-quality icons need an ICONKO Monthly plan or a lifetime license. |
+| ICONKO MCP server (`https://iconko.com/mcp`) | Tools to search the library (`search_icons`, `get_icon`, `list_categories`) and to get full-quality 1024px transparent PNGs (`get_hd_icons`). | Needs an ICONKO Monthly plan or a lifetime license. |
 
 The MCP server's tools only read data. They don't change anything in
 your projects or accounts.
