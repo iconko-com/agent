@@ -57,6 +57,11 @@ commercial projects under their plan.
   twice the display size if the project has an image pipeline.
 - **Slides, documents and designs:** use the URL as the image source,
   or download and embed the file.
+- **If downloading is blocked** (some apps' workspaces can't reach
+  iconko.com): don't stop, and don't fall back to the previews. Use each
+  `hd_url` directly as the image source, and tell the person they can
+  allow `iconko.com` in their app's network settings (in Claude:
+  Settings → Capabilities) if they want the files saved into the work.
 - The links work for about a year. For anything permanent, save the
   file rather than hot-linking.
 
