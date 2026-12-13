@@ -79,6 +79,9 @@ check("extra plugins in plugins/ are complete and listed", () => {
     assert.equal(server?.url, MCP_URL, `${base}/.mcp.json: should point at ${MCP_URL}`);
     assert.equal(server?.headers, undefined, `${base}/.mcp.json: no stored credentials`);
     assert.ok(existsSync(join(root, base, "LICENSE")), `${base}: LICENSE missing`);
+    // The directory refuses images it can't check; the listing doesn't use one.
+    const images = files(join(root, base)).filter(f => /\.(png|jpe?g|gif|webp|ico|svg|ttf|otf|woff2?)$/i.test(f));
+    assert.deepEqual(images, [], `${base}: no images or fonts in a Claude plugin folder`);
     const words = read(`${base}/README.md`).replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
     assert.ok(words >= 40, `${base}/README.md: ${words} words, the directory needs 40+`);
     for (const skill of readdirSync(join(root, base, "skills"))) {
@@ -95,7 +98,7 @@ check("extra plugins in plugins/ are complete and listed", () => {
 // plugin folder with only plugin files). Codex, Cursor, Gemini and OpenAI still
 // read the root copies, so both must stay identical.
 check("plugins/iconko matches the root copies", () => {
-  const same = [".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "LICENSE"];
+  const same = [".claude-plugin/plugin.json", ".mcp.json", "LICENSE"];
   for (const skill of readdirSync(join(root, "skills"))) same.push(`skills/${skill}/SKILL.md`, `skills/${skill}/LICENSE`);
   for (const file of same)
     assert.ok(readFileSync(join(root, file)).equals(readFileSync(join(root, "plugins/iconko", file))), `plugins/iconko/${file} differs from ${file}`);

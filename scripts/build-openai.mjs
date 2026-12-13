@@ -62,7 +62,7 @@ for (const file of readdirSync(join(root, "openai")).filter(f => f.endsWith(".js
   ].join("\n");
   writeFileSync(join(dir, "README.md"), readme);
   cpSync(join(root, cfg.source, "LICENSE"), join(dir, "LICENSE"));
-  cpSync(join(root, cfg.source, ".claude-plugin/icon.png"), join(dir, "assets/logo.png"));
+  cpSync(join(root, ".claude-plugin/icon.png"), join(dir, "assets/logo.png"));
 
   const openai = {
     interface: {
