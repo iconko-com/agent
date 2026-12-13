@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "iconko",
-      "source": "./",
+      "source": "./plugins/iconko",
       "description": "3D icons for coding agents: the free 3d-icons and iconko skills plus the ICONKO MCP server (13,000+ 3D icons, full-quality licensed files).",
       "version": "1.0.4",
       "category": "Development",

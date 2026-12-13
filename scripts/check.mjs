@@ -87,8 +87,19 @@ check("extra plugins in plugins/ are complete and listed", () => {
       assert.ok(existsSync(join(root, base, "skills", skill, "LICENSE")), `${base}/skills/${skill}: LICENSE missing`);
     }
   }
-  for (const plugin of market.plugins.filter(p => p.name !== "iconko"))
+  for (const plugin of market.plugins)
     assert.ok(dirs.includes(plugin.name), `marketplace lists ${plugin.name} but plugins/${plugin.name} doesn't exist`);
+});
+
+// The ICONKO plugin for Claude lives in plugins/iconko (the directory takes one
+// plugin folder with only plugin files). Codex, Cursor, Gemini and OpenAI still
+// read the root copies, so both must stay identical.
+check("plugins/iconko matches the root copies", () => {
+  const same = [".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "LICENSE"];
+  for (const skill of readdirSync(join(root, "skills"))) same.push(`skills/${skill}/SKILL.md`, `skills/${skill}/LICENSE`);
+  for (const file of same)
+    assert.ok(readFileSync(join(root, file)).equals(readFileSync(join(root, "plugins/iconko", file))), `plugins/iconko/${file} differs from ${file}`);
+  assert.deepEqual(readdirSync(join(root, "plugins/iconko/skills")).sort(), readdirSync(join(root, "skills")).sort(), "plugins/iconko/skills: different skills than skills/");
 });
 
 // Listing settings for OpenAI's plugin directory (openai/*.json, built by
