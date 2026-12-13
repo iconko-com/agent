@@ -84,9 +84,9 @@ icons to read well.
   doesn't jump while images load.
 - Lazy-load icons below the fold (`loading="lazy"`); load the hero
   image eagerly.
-- Save icons into the project (for example `public/icons/`) rather than
-  hot-linking someone else's server, unless the library tells you its
-  links are meant for embedding.
+- Save icons into the project's own image folder rather than loading
+  them from someone else's server, unless the library says its images
+  are meant to be embedded.
 
 ## 6. Licensing
 

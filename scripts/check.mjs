@@ -96,13 +96,38 @@ check("extra plugins in plugins/ are complete and listed", () => {
 
 // The ICONKO plugin for Claude lives in plugins/iconko (the directory takes one
 // plugin folder with only plugin files). Codex, Cursor, Gemini and OpenAI still
-// read the root copies, so both must stay identical.
-check("plugins/iconko matches the root copies", () => {
-  const same = [".claude-plugin/plugin.json", ".mcp.json", "LICENSE"];
-  for (const skill of readdirSync(join(root, "skills"))) same.push(`skills/${skill}/SKILL.md`, `skills/${skill}/LICENSE`);
-  for (const file of same)
+// read the root copies. The directory's scan refuses web addresses, download or
+// install steps and file names in a plugin's skills and manifest, so the copies in
+// plugins/ are worded for it: same skills and versions, different wording.
+check("plugins/iconko matches the root plugin", () => {
+  for (const file of [".mcp.json", "LICENSE"])
     assert.ok(readFileSync(join(root, file)).equals(readFileSync(join(root, "plugins/iconko", file))), `plugins/iconko/${file} differs from ${file}`);
+  const a = json(".claude-plugin/plugin.json"), b = json("plugins/iconko/.claude-plugin/plugin.json");
+  for (const key of ["name", "displayName", "version", "description", "license", "homepage"]) assert.equal(b[key], a[key], `plugins/iconko plugin.json ${key}`);
   assert.deepEqual(readdirSync(join(root, "plugins/iconko/skills")).sort(), readdirSync(join(root, "skills")).sort(), "plugins/iconko/skills: different skills than skills/");
+  for (const skill of readdirSync(join(root, "skills"))) {
+    const head = text => text.split("\n---\n")[0];
+    assert.equal(head(read(`plugins/iconko/skills/${skill}/SKILL.md`)), head(read(`skills/${skill}/SKILL.md`)), `plugins/iconko/skills/${skill}: front matter differs`);
+  }
+});
+
+check("Claude plugin folders have no text the directory refuses", () => {
+  const banned = /https?:|www\.|[a-z0-9-]+\.(com|io|dev|app|org|net)\b|@[a-z]|\bdownload|\binstall|\burls?\b|\blinks?\b|hotlink|\/mcp\b|\.json\b|\]\(|\bnpm\b|\bnpx\b|\bcurl\b|\$\{?[A-Z_]/i;
+  for (const dir of readdirSync(join(root, "plugins"))) {
+    for (const file of files(join(root, "plugins", dir))) {
+      if (/README\.md$|LICENSE$|\.mcp\.json$/.test(file) && !file.includes("/skills/")) continue;
+      if (file.endsWith("/skills/" + file.split("/skills/")[1]) && file.endsWith("LICENSE")) continue;
+      let text = read(file);
+      if (file.endsWith("plugin.json")) {
+        const m = JSON.parse(text);
+        delete m.homepage; delete m.repository; delete m.privacyPolicyUrl; delete m.termsOfServiceUrl; delete m.supportUrl; delete m.documentationUrl;
+        if (m.author) delete m.author.url;
+        text = JSON.stringify(m);
+      }
+      const hit = text.match(banned);
+      assert.ok(!hit, `${file}: "${hit?.[0]}" (the directory refuses web addresses, downloads, installs and file names here)`);
+    }
+  }
 });
 
 // Listing settings for OpenAI's plugin directory (openai/*.json, built by

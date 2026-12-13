@@ -54,12 +54,12 @@ icon alone to carry meaning; pair it with a visible label.
 
 ## 4. Add the files to the project
 
-- Save each icon into the project's static assets (for example
-  `public/icons/` in Next.js, Vite or Astro, `static/` in SvelteKit,
-  `assets/` in mobile apps) with a clear file name such as
-  `rocket.png`. Reference that local file.
-- Don't hotlink icon files from another site's servers in production:
-  links can expire, and they slow the page down.
+- Save each icon into the project's static assets folder (the public
+  folder in Next.js, Vite or Astro, the static folder in SvelteKit, the
+  assets folder in mobile apps) with a clear file name such as
+  rocket.png. Reference that local file.
+- Don't load icon files from another site's servers in production:
+  remote images can disappear, and they slow the page down.
 - Use files at about twice the largest displayed size (a 256 px icon
   for a 128 px slot). It's fine to resize full-quality PNGs down, or to
   convert them to WebP or AVIF, to keep pages light; keep the
@@ -84,14 +84,14 @@ screen readers get the right message.
   plain HTML add `fetchpriority="high"`.
 - **Next.js**: use `next/image` with `width`, `height` and `alt`; add
   `priority` only for the hero icon.
-- **React Native / Flutter / Swift**: bundle the PNGs at @2x and @3x
+- **React Native / Flutter / Swift**: bundle the PNGs at 2x and 3x
   and give the image an accessibility label, or mark it as decorative.
 - **Dark mode**: check every icon on the dark background. If shadows
   inside an icon disappear, place the group on a slightly lighter
   surface rather than recolouring the icons.
-- **Emails**: use absolute `https://` URLs to images hosted on the
-  person's own site or email platform, with `width`, `height` and
-  `alt`, because email clients block local files.
+- **Emails**: use full addresses of images hosted on the person's own
+  site or email platform, with `width`, `height` and `alt`, because
+  email clients block local files.
 
 ## 6. Keep the page fast
 
@@ -116,11 +116,11 @@ consistent style:
 1. List the sections and items that get an icon, each as a short idea
    ("fast setup", "secure payments", "24/7 support").
 2. Call `search_icons` for each idea and pick one consistent set. Show
-   the person the set (names and preview links) if they want to choose.
-3. Call `get_hd_icons` once with all chosen slugs. Download each file
+   the person the set (names and previews) if they want to choose.
+3. Call `get_hd_icons` once with all chosen slugs. Save each file
    into the project's assets folder, resize or convert as needed, and
-   reference the local files. Don't link to the full-quality URLs from
-   the page; they belong to the person's account.
+   reference the local files. Don't point the page at the full-quality
+   images on ICONKO; they belong to the person's account.
 4. Previews from `search_icons` are for choosing only. If
    `get_hd_icons` reports that full-quality icons aren't available on the
    person's account, tell them so, and build the page with

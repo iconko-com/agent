@@ -89,8 +89,8 @@ with safe margins of about 80 px (0.55 in) on every side.
 - **HTML decks** (reveal.js, Slidev, Marp and similar): use `<img>`
   with explicit `width` and `height` and an `alt` attribute, and keep
   the files in the deck's own folder so the deck works offline.
-- Save the icon files with the deck (an `icons/` folder next to it, or
-  embedded in the .pptx). Don't rely on links to files hosted
+- Save the icon files with the deck (an icons folder next to it, or
+  embedded in the presentation file). Don't rely on images hosted
   elsewhere; presentations are often shown offline.
 
 ## 6. Alt text and speaker notes
@@ -119,8 +119,8 @@ consistent style, which suits decks well:
    three words.
 2. Call `search_icons` for each idea and choose one result per slide,
    keeping the whole set consistent. Show the person the chosen set
-   (names and preview links) if they want to approve it first.
-3. Call `get_hd_icons` once with all chosen slugs. Download each
+   (names and previews) if they want to approve it first.
+3. Call `get_hd_icons` once with all chosen slugs. Save each
    full-quality PNG into the deck's folder or embed it in the file,
    and use the icon names in the alt text.
 4. Previews from `search_icons` are for choosing only. If

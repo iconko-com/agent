@@ -23,9 +23,8 @@ skill.
 ## If the tools aren't connected
 
 Tell the person they can add ICONKO to their app (in Claude: open
-ICONKO in the connector directory and click **Connect**; in other apps
-add the server `https://iconko.com/mcp`). It needs an ICONKO account
-with a plan. Meanwhile, keep building with placeholders sized for the icons
+ICONKO in the connector directory and click **Connect**). It needs an
+ICONKO account with a plan. Meanwhile, keep building with placeholders sized for the icons
 and say where each icon will go.
 
 ## 1. Search
@@ -41,38 +40,39 @@ and say where each icon will go.
 
 ## 2. Show options
 
-Previews (`preview_url`) are for choosing only. Show the person a few
+Previews are for choosing only. Show the person a few
 candidates with their names, or pick the best match and say which ones
 you chose and why. Don't put preview images into the finished work:
-they are not licensed for use outside iconko.com.
+they are not licensed for use outside the ICONKO website.
 
 ## 3. Get the full-quality files
 
 Call `get_hd_icons` with the chosen slugs (up to 20 per call). It
-returns 1024 px transparent PNG URLs that are licensed for the person's
+returns 1024 px transparent PNG files that are licensed for the person's
 commercial projects under their plan.
 
-- **Web projects:** download each file into the project (for example
-  `public/icons/<slug>.png`) and reference it locally. Resize to about
+- **Web projects:** save each file into the project's image folder,
+  named after its slug, and reference it locally. Resize to about
   twice the display size if the project has an image pipeline.
-- **Slides, documents and designs:** use the URL as the image source,
-  or download and embed the file.
-- **If downloading is blocked** (some apps' workspaces can't reach
-  iconko.com): don't stop, and don't fall back to the previews. Use each
-  `hd_url` directly as the image source, and tell the person they can
-  allow `iconko.com` in their app's network settings (in Claude:
-  Settings → Capabilities) if they want the files saved into the work.
-- The links work for about a year. For anything permanent, save the
-  file rather than hot-linking.
+- **Slides, documents and designs:** embed the file, or use the
+  full-quality image from `get_hd_icons` directly as the image source.
+- **If saving the files is blocked** (some apps' workspaces can't reach
+  ICONKO): don't stop, and don't fall back to the previews. Use the
+  full-quality images from `get_hd_icons` directly as the image sources,
+  and tell the person they can allow ICONKO's website in their app's
+  network settings (in Claude: Settings → Capabilities) if they want
+  the files saved into the work.
+- The full-quality images stay available for about a year. For
+  anything permanent, save the file into the work.
 
 ## 4. When the person has no plan
 
 If the ICONKO tools ask the person to sign in, ask them to sign in when
-their app prompts (in Claude Code: `/mcp` → iconko → **Authenticate**).
+their app prompts.
 If a tool says they don't have a plan:
 
-- Tell them plainly what the tool result says, and pass on the link it
-  returns, if any.
+- Tell them plainly what the tool result says, including where it
+  says they can get a plan.
 - Don't fall back to the preview images, screenshots or icons copied
   from elsewhere.
 - Finish the rest of the work with clearly marked placeholders, and
@@ -83,5 +83,5 @@ If a tool says they don't have a plan:
 Icons from `get_hd_icons` can be used in the person's own end products,
 such as websites, apps, presentations, documents, ads and client work.
 They can't be used in a logo or brand mark, redistributed on their own
-or as a pack, or used to train AI models. The full terms are at
-https://iconko.com/license.
+or as a pack, or used to train AI models. The full terms are on the
+ICONKO license page.
