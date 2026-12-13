@@ -16,11 +16,11 @@ straight into what it builds for you.
 The MCP server's tools only read data. They don't change anything in
 your projects or accounts.
 
-## Getting started
+## Your ICONKO account
 
-Add the plugin from the Claude plugin directory. The first time Claude
-uses an ICONKO tool, it asks you to connect ICONKO: sign in to ICONKO
-(or create an account) and click **Allow**.
+The ICONKO tools work with your ICONKO account. The first time Claude
+uses one, you sign in to ICONKO (or create an account) and click
+**Allow**.
 
 ## Try it
 
