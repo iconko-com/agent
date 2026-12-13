@@ -79,9 +79,11 @@ check("extra plugins in plugins/ are complete and listed", () => {
     assert.equal(server?.url, MCP_URL, `${base}/.mcp.json: should point at ${MCP_URL}`);
     assert.equal(server?.headers, undefined, `${base}/.mcp.json: no stored credentials`);
     assert.ok(existsSync(join(root, base, "LICENSE")), `${base}: LICENSE missing`);
-    // The directory refuses images it can't check; the listing doesn't use one.
+    // The directory refuses images it can't check. The one exception is the
+    // listing icon, declared as "icon" in plugin.json (512-2048 px, square PNG).
     const images = files(join(root, base)).filter(f => /\.(png|jpe?g|gif|webp|ico|svg|ttf|otf|woff2?)$/i.test(f));
-    assert.deepEqual(images, [], `${base}: no images or fonts in a Claude plugin folder`);
+    assert.deepEqual(images, [`${base}/.claude-plugin/icon.png`], `${base}: the only image should be the listing icon`);
+    assert.equal(manifest.icon, ".claude-plugin/icon.png", `${base}: plugin.json icon`);
     const words = read(`${base}/README.md`).replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
     assert.ok(words >= 40, `${base}/README.md: ${words} words, the directory needs 40+`);
     for (const skill of readdirSync(join(root, base, "skills"))) {
@@ -115,6 +117,7 @@ check("Claude plugin folders have no text the directory refuses", () => {
   const banned = /https?:|www\.|[a-z0-9-]+\.(com|io|dev|app|org|net)\b|@[a-z]|\bdownload|\binstall|\burls?\b|\blinks?\b|hotlink|\/mcp\b|\.json\b|\]\(|\bnpm\b|\bnpx\b|\bcurl\b|\$\{?[A-Z_]/i;
   for (const dir of readdirSync(join(root, "plugins"))) {
     for (const file of files(join(root, "plugins", dir))) {
+      if (/\.png$/.test(file)) continue;
       if (/README\.md$|LICENSE$|\.mcp\.json$/.test(file) && !file.includes("/skills/")) continue;
       if (file.endsWith("/skills/" + file.split("/skills/")[1]) && file.endsWith("LICENSE")) continue;
       let text = read(file);

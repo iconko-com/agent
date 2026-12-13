@@ -3,6 +3,7 @@
   "displayName": "ICONKO",
   "version": "1.0.4",
   "description": "3D icons for what Claude builds. The free 3d-icons skill (use icons well: style, size, alt text, licensing) plus the ICONKO MCP server: search 13,000+ 3D icons and put full-quality licensed files into pages, apps and decks.",
+  "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "ICONKO",
     "url": "https://iconko.com"

@@ -3,6 +3,7 @@
   "displayName": "Website & App Icons",
   "version": "1.0.1",
   "description": "3D icons for websites, landing pages and app screens. A website-icons skill (where icons help, sizes per breakpoint, local assets, markup with width, height and alt text, fast pages, dark mode) plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
+  "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "ICONKO",
     "url": "https://iconko.com"
