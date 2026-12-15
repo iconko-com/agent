@@ -3,6 +3,7 @@
   "displayName": "Social Media Icons",
   "version": "1.0.0",
   "description": "3D icons for social media graphics: Instagram posts, carousels and stories, LinkedIn carousels, X posts, Pinterest pins and YouTube thumbnails. A social-media-icons skill (canvas sizes per platform, one icon per idea, sizes that read on a phone, contrast, sharp exports, alt text) plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
+  "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "ICONKO",
     "url": "https://iconko.com"
