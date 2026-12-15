@@ -82,8 +82,10 @@ check("extra plugins in plugins/ are complete and listed", () => {
     // The directory refuses images it can't check. The one exception is the
     // listing icon, declared as "icon" in plugin.json (512-2048 px, square PNG).
     const images = files(join(root, base)).filter(f => /\.(png|jpe?g|gif|webp|ico|svg|ttf|otf|woff2?)$/i.test(f));
-    assert.deepEqual(images, [`${base}/.claude-plugin/icon.png`], `${base}: the only image should be the listing icon`);
-    assert.equal(manifest.icon, ".claude-plugin/icon.png", `${base}: plugin.json icon`);
+    // ICONKO keeps it (accepted and live); the directory refused it in the other two.
+    const expected = manifest.icon ? [`${base}/.claude-plugin/icon.png`] : [];
+    assert.deepEqual(images, expected, `${base}: the only image may be the listing icon named in plugin.json`);
+    if (manifest.icon) assert.equal(manifest.icon, ".claude-plugin/icon.png", `${base}: plugin.json icon`);
     const words = read(`${base}/README.md`).replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
     assert.ok(words >= 40, `${base}/README.md: ${words} words, the directory needs 40+`);
     for (const skill of readdirSync(join(root, base, "skills"))) {
