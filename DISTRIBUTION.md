@@ -58,6 +58,26 @@ up from another listing, nothing to submit, just confirm it appeared.
 | Skills Directory | Submit form (repository link) | To do |
 | skills.sh | Indexed from GitHub | To do |
 
+### Claude plugin directory: one branch per plugin
+
+Each plugin in the Claude directory follows its own branch, so a change to
+one plugin never creates new versions of the others (the directory makes a
+new version for every commit on a tracked branch, even when the plugin's
+folder didn't change). `main` is not tracked by the directory.
+
+| Plugin | Tracked branch | Plugin path |
+|--------|----------------|-------------|
+| ICONKO | `iconko` | `plugins/iconko` |
+| Presentation Icons | `presentation-icons` | `plugins/presentation-icons` |
+| Website & App Icons | `website-icons` | `plugins/website-icons` |
+| Social Media Icons | `social-media-icons` | `plugins/social-media-icons` |
+
+To update one plugin: change it on `main`, then move only its branch
+(`git push origin main:<branch>` when nothing else changed, or cherry-pick).
+A new plugin gets a new branch and is submitted with that branch in
+"Branch or tag". Plugin folders keep only plugin files and no undeclared
+images; `node scripts/check.mjs` checks the words the directory refuses.
+
 ### OpenAI plugin directory (ChatGPT and Codex)
 
 Built with `node scripts/build-openai.mjs` into `dist/openai/*.zip` (not committed)
