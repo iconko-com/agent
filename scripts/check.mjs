@@ -70,7 +70,8 @@ check("extra plugins in plugins/ are complete and listed", () => {
   for (const dir of dirs) {
     const base = `plugins/${dir}`;
     const manifest = json(`${base}/.claude-plugin/plugin.json`);
-    assert.equal(manifest.name, dir, `${base}: plugin name should match its folder`);
+    // A name the directory refuses as too close to another plugin's gets "-iconko" added.
+    assert.ok([dir, `${dir}-iconko`].includes(manifest.name), `${base}: plugin name should be its folder name (or that plus -iconko)`);
     const entry = market.plugins.find(p => p.name === manifest.name);
     assert.ok(entry, `${base}: not listed in .claude-plugin/marketplace.json`);
     assert.equal(entry.source, `./${base}`, `${base}: marketplace source`);
