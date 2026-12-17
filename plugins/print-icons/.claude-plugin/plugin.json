@@ -1,0 +1,29 @@
+{
+  "name": "print-icons",
+  "displayName": "Flyer, Poster & Menu Icons",
+  "version": "1.0.0",
+  "description": "3D icons for flyers, posters, menus and printed materials. A print-icons skill and /pick-icons and /check-icons commands, plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "ICONKO",
+    "url": "https://iconko.com"
+  },
+  "homepage": "https://iconko.com",
+  "repository": "https://github.com/iconko-com/agent",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "3d-icons",
+    "flyer",
+    "poster",
+    "menu",
+    "print",
+    "events",
+    "restaurants",
+    "illustrations"
+  ],
+  "privacyPolicyUrl": "https://iconko.com/privacy",
+  "termsOfServiceUrl": "https://iconko.com/terms",
+  "supportUrl": "https://github.com/iconko-com/agent/issues",
+  "documentationUrl": "https://iconko.com/claude"
+}

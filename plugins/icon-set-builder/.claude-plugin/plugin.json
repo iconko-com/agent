@@ -1,0 +1,29 @@
+{
+  "name": "icon-set-builder",
+  "displayName": "Icon Set Builder",
+  "version": "1.0.0",
+  "description": "Plan and build a consistent 3D icon set for your product or brand. A icon-set-builder skill and /pick-icons and /check-icons commands, plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "ICONKO",
+    "url": "https://iconko.com"
+  },
+  "homepage": "https://iconko.com",
+  "repository": "https://github.com/iconko-com/agent",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "3d-icons",
+    "icon-set",
+    "design-system",
+    "branding",
+    "product-design",
+    "ui-design",
+    "asset-pipeline",
+    "illustrations"
+  ],
+  "privacyPolicyUrl": "https://iconko.com/privacy",
+  "termsOfServiceUrl": "https://iconko.com/terms",
+  "supportUrl": "https://github.com/iconko-com/agent/issues",
+  "documentationUrl": "https://iconko.com/claude"
+}

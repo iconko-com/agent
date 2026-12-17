@@ -1,0 +1,29 @@
+{
+  "name": "product-page-icons",
+  "displayName": "Store & Product Page Icons",
+  "version": "1.0.0",
+  "description": "3D icons for online store and product pages. A product-page-icons skill and /pick-icons and /check-icons commands, plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "ICONKO",
+    "url": "https://iconko.com"
+  },
+  "homepage": "https://iconko.com",
+  "repository": "https://github.com/iconko-com/agent",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "3d-icons",
+    "ecommerce",
+    "shopify",
+    "etsy",
+    "product-page",
+    "online-store",
+    "conversion",
+    "illustrations"
+  ],
+  "privacyPolicyUrl": "https://iconko.com/privacy",
+  "termsOfServiceUrl": "https://iconko.com/terms",
+  "supportUrl": "https://github.com/iconko-com/agent/issues",
+  "documentationUrl": "https://iconko.com/claude"
+}

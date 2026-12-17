@@ -1,0 +1,29 @@
+{
+  "name": "app-store-screenshots",
+  "displayName": "App Store Screenshots",
+  "version": "1.0.0",
+  "description": "3D icons for App Store and Google Play screenshots. A app-store-screenshots skill and /pick-icons and /check-icons commands, plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "ICONKO",
+    "url": "https://iconko.com"
+  },
+  "homepage": "https://iconko.com",
+  "repository": "https://github.com/iconko-com/agent",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "3d-icons",
+    "app-store",
+    "google-play",
+    "screenshots",
+    "aso",
+    "app-marketing",
+    "mobile-apps",
+    "illustrations"
+  ],
+  "privacyPolicyUrl": "https://iconko.com/privacy",
+  "termsOfServiceUrl": "https://iconko.com/terms",
+  "supportUrl": "https://github.com/iconko-com/agent/issues",
+  "documentationUrl": "https://iconko.com/claude"
+}

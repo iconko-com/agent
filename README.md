@@ -129,7 +129,7 @@ per slide.
 
 ## More plugins
 
-Three focused plugins live in this repository too, each with its own skill
+Focused plugins live in this repository too, each with its own skill
 and the same ICONKO connection:
 
 | Plugin | For | Install in Claude Code |
@@ -137,6 +137,15 @@ and the same ICONKO connection:
 | [Presentation Icons](plugins/presentation-icons) | Slide decks: PowerPoint, Google Slides, Keynote, HTML decks | `claude plugin install presentation-icons@iconko` |
 | [Website & App Icons](plugins/website-icons) | Landing pages, websites and app screens | `claude plugin install website-icons@iconko` |
 | [Social Media Icons](plugins/social-media-icons) | Instagram and LinkedIn posts and carousels, stories, X posts, YouTube thumbnails | `claude plugin install social-media-icons@iconko` |
+| [App Store Screenshots](plugins/app-store-screenshots) | App Store and Google Play screenshots | `claude plugin install app-store-screenshots@iconko` |
+| [Icon Set Builder](plugins/icon-set-builder) | A consistent icon set for a product or brand | `claude plugin install icon-set-builder@iconko` |
+| [Email & Newsletter Icons](plugins/email-icons) | Marketing emails and newsletters | `claude plugin install email-icons@iconko` |
+| [Store & Product Page Icons](plugins/product-page-icons) | Online store and product pages | `claude plugin install product-page-icons@iconko` |
+| [Report & Infographic Icons](plugins/report-icons) | Reports, one-pagers and infographics | `claude plugin install report-icons@iconko` |
+| [Docs & README Icons](plugins/docs-icons) | READMEs, documentation sites and changelogs | `claude plugin install docs-icons@iconko` |
+| [Flyer, Poster & Menu Icons](plugins/print-icons) | Flyers, posters and menus | `claude plugin install print-icons@iconko` |
+| [Lesson & Training Icons](plugins/lesson-icons) | Lessons, courses and training materials | `claude plugin install lesson-icons@iconko` |
+| [Holiday Campaign Icons](plugins/holiday-icons) | Holiday and seasonal campaigns | `claude plugin install holiday-icons@iconko` |
 
 Add this repository's marketplace first (`claude plugin marketplace add iconko-com/agent`).
 

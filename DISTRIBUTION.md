@@ -71,6 +71,15 @@ folder didn't change). `main` is not tracked by the directory.
 | Presentation Icons | `presentation-icons` | `plugins/presentation-icons` |
 | Website & App Icons | `website-icons` | `plugins/website-icons` |
 | Social Media Icons | `social-media-icons` | `plugins/social-media-icons` |
+| App Store Screenshots | `app-store-screenshots` | `plugins/app-store-screenshots` |
+| Icon Set Builder | `icon-set-builder` | `plugins/icon-set-builder` |
+| Email & Newsletter Icons | `email-icons` | `plugins/email-icons` |
+| Store & Product Page Icons | `product-page-icons` | `plugins/product-page-icons` |
+| Report & Infographic Icons | `report-icons` | `plugins/report-icons` |
+| Docs & README Icons | `docs-icons` | `plugins/docs-icons` |
+| Flyer, Poster & Menu Icons | `print-icons` | `plugins/print-icons` |
+| Lesson & Training Icons | `lesson-icons` | `plugins/lesson-icons` |
+| Holiday Campaign Icons | `holiday-icons` | `plugins/holiday-icons` |
 
 To update one plugin: change it on `main`, then move only its branch
 (`git push origin main:<branch>` when nothing else changed, or cherry-pick).
