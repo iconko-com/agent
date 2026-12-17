@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "app-store-screenshots",
+      "name": "app-store-screenshots-iconko",
       "source": "./plugins/app-store-screenshots",
       "description": "3D icons for App Store and Google Play screenshots. A app-store-screenshots skill and /pick-icons and /check-icons commands, plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
       "version": "1.0.0",
