@@ -96,7 +96,7 @@ check("extra plugins in plugins/ are complete and listed", () => {
     }
   }
   for (const plugin of market.plugins)
-    assert.ok(dirs.includes(plugin.name), `marketplace lists ${plugin.name} but plugins/${plugin.name} doesn't exist`);
+    assert.ok(dirs.includes(plugin.name.replace(/-iconko$/, "")) || dirs.includes(plugin.name), `marketplace lists ${plugin.name} but plugins/${plugin.name} doesn't exist`);
 });
 
 // The ICONKO plugin for Claude lives in plugins/iconko (the directory takes one
