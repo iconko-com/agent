@@ -1,6 +1,6 @@
 {
   "name": "app-store-screenshots-iconko",
-  "displayName": "App Store Screenshots",
+  "displayName": "App Store Screenshots by ICONKO",
   "version": "1.0.0",
   "description": "3D icons for App Store and Google Play screenshots. A app-store-screenshots skill and /pick-icons and /check-icons commands, plus the ICONKO MCP server: 13,000+ 3D icons with full-quality licensed files.",
   "icon": ".claude-plugin/icon.png",
